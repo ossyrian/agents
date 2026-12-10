@@ -40,13 +40,13 @@ webhooks up to three times`.
 </details>
 ```
 
-| Section                    | Content                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------- |
-| **Summary**                | A few sentences. State the core change and the problem it solves.                       |
-| **What is this?**          | Bullets only. One bullet for each distinct change.                                      |
-| **Why are we doing this?** | Bullets only. Give the motivation, not the mechanics. Link the ticket or issue.         |
-| **Caveats/gotchas**        | Omit the section if there are none. Include only what affects a reviewer or a deployer. |
-| **Full details**           | Always inside `<details>`. Set the summary text to the name of the model that wrote it. |
+| Section                    | Content                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Summary**                | A few sentences. State the core change and the problem it solves.                                                                                                        |
+| **What is this?**          | Bullets only. One bullet for each distinct change. Say whether you added, extended, reworked, removed, or fixed the cause elsewhere. Name the pattern that you followed. |
+| **Why are we doing this?** | Bullets only. Give the motivation, not the mechanics. Link the ticket or issue.                                                                                          |
+| **Caveats/gotchas**        | Omit the section if there are none. Include only what affects a reviewer or a deployer.                                                                                  |
+| **Full details**           | Always inside `<details>`. Set the summary text to the name of the model that wrote it.                                                                                  |
 
 ## What goes inside `<details>`
 

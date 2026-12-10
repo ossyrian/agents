@@ -73,7 +73,9 @@ the conversation ("as you asked").
 ## One purpose per commit
 
 A commit does one thing, and its message describes that commit's diff, not the session.
-If the diff mixes a fix and a refactor, split it into two commits.
+If the diff mixes a fix and a refactor, split it into two commits. Put a rework, a
+rename or a cleanup that you spotted in its own commit. A reviewer cannot check a mixed
+diff.
 
 ## Example
 

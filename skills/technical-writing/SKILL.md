@@ -1,114 +1,101 @@
 ---
 name: technical-writing
-description: "Load before you write prose that a person will read: a README, design doc, PR description, skill, ticket, code comment or docstring. It sets a plain-writing standard based on ASD-STE100. Do not use it for code or an agent's own notes."
+description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+disable-model-invocation: true
 ---
 
-# Technical Writing
+# Technical writing
 
-We write so another person can understand and act. An LLM draft is often longer, vaguer
-and harder to read than what the author would have written alone. That makes things
-worse, not better. This standard follows the ideas of ASD-STE100 (Simplified Technical
-English), the writing standard for aerospace maintenance manuals. The rules below are a
-summary, not the specification.
+Write so a tired engineer understands on the first read.
 
-**Use it for:** READMEs, docs, design docs and RFCs, PR descriptions, skills, tickets,
-code comments, docstrings and commit message bodies. The user's own style preferences
-come first. Chat is free-form unless the user says otherwise. **Don't use it for:** code
-itself, or an agent's own scratch notes, memory and trajectories, where brevity rules
-differ.
-
-## Sentences
-
-1. **Keep sentences short.** Aim for 20 words or fewer in an instruction and 25 or fewer
-   in a description. Split a long sentence into two.
-2. **One idea per sentence.** If a sentence has "and" joining two separate facts, make
-   two sentences.
-3. **Use the active voice.** Say who does what. "The loader caches the rules," not "The
-   rules are cached."
-4. **Use simple verb forms.** Prefer the present and the simple past. Avoid "will have
-   been", and avoid verbs hidden in nouns: "configure it", not "perform the
-   configuration of it".
-5. **Don't stack nouns.** At most three nouns in a row. "the cache refresh timeout", not
-   "the rules cache background refresh worker lock timeout".
-6. **Keep the small words.** Write "the", "a" and "that". Dropping them makes text
-   harder to parse, not shorter in any useful way.
-
-## Words
-
-1. **One word for one thing.** Pick a term and keep it. If you call it a "run", don't
-   later call it a "job" or "execution".
-2. **One meaning for one word.** Don't use "check" for both "verify" and "a CI check" in
-   the same section.
-3. **Prefer the plain word.** "use", not "leverage"; "start", not "initiate"; "about",
-   not "approximately"; "help", not "facilitate".
-4. **Define a term the first time,** or link to where it's defined. Don't assume the
-   reader knows an acronym.
-5. **Cut filler.** Remove "basically", "simply", "in order to", "it is important to note
-   that", and sentences that only restate the previous one.
-
-## Instructions
-
-1. **Write steps as a numbered list,** one action per step, in the order they happen.
-2. **Start each step with the verb:** "Run `make test`." "Open the settings file."
-3. **Put a warning before the step it applies to,** not after it.
-4. **Say what success looks like** after a step that can fail: the output or state to
-   expect.
-
-## Paragraphs and structure
-
-1. **One topic per paragraph,** and at most about six sentences.
-2. **Lead with the point.** Put the conclusion or the action first, then the reasons.
-3. **Use a table or a list** when you compare things or list more than three items.
-4. **Use headings a reader can scan** to find their part.
-
-## Before you finish
-
-Read it once as someone new to the topic:
-
-- Can they act on it without asking you a question?
-- Is every sentence needed?
-- Would it be shorter and clearer if you had written it without an LLM? If yes, rewrite
+- Cut every word that does no work.
+- Use the short, everyday word: "use", not "utilize".
+- When a rule makes a sentence worse, fix the sentence another way or leave it alone.
+- Write the real symbol, file, flag, or command name, not a synonym or a description of
   it.
+- Don't invent jargon. Use the words a developer would say out loud. Say what a named
+  pattern means the first time.
 
-## Example
+## Vary the rhythm
 
-**Before:**
+- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long
+  sentence that carries one.
+- Have a view in explanation. Keep reference dry.
+- Be specific. Not "schema changes can cause issues" but "a column rename fails the
+  build".
 
-> In order to facilitate the configuration of the loader, it is important to note that
-> the installation script should be leveraged, which will perform the merging of the
-> hook configuration into existing settings files while ensuring idempotency is
-> maintained.
+## Pick the mode first (Diátaxis)
 
-**After:**
+One document, one mode. Don't mix modes. Split and link instead.
 
-> Run `install_loader.py <repo>` to install the loader. It adds the hooks to your
-> existing settings files. You can run it again safely: a second run changes nothing.
+- **Tutorial: learning by doing.** Say what the learner will build. Every step produces
+  a visible result, and you say what they should see. Explanation gets one clause and a
+  link.
+- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action
+  only. Allow forks. Name the guide by the task.
+- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the
+  structure of the thing described.
+- **Explanation: understanding and why.** One bounded topic. Give context: design
+  decisions, history, constraints, alternatives. Opinion is allowed here and nowhere
+  else.
 
-## Reports and agent write-ups
+## Write sentences to the reader (Google developer style)
 
-Use this for any report an agent writes for a person: a status report, an audit, an
-investigation, a recurring digest.
+- Talk to the reader as "you", in the present tense.
+- Say who does what. Passive is fine only when the actor is unknown or beside the point.
+- Write instructions as commands. Put the condition before the instruction and the
+  common case first.
+- No buzzwords, no figurative language, no "please", and never "simply", "easy", or
+  "quickly" in a procedure.
+- Don't pre-announce, and don't start consecutive sentences with the same phrase.
+- Link with words that say where the link goes.
+- Headings carry the point, in sentence case. One h1 per page, no skipped levels.
+- Numbered lists for sequences, bullets for everything else. Introduce a list with a
+  complete sentence. Keep items parallel.
+- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
 
-- **Put a TL;DR first,** as short as necessary, but no shorter. It has the answer, and
-  at least: why this exists, what it is, and how it was made. Add who it is for and the
-  decision or action it asks for, how sure you are, the as-of date, and (for recurring
-  reports) what changed since last time.
-- **Cut "AI slop".** Slop means style and verbosity, not hallucination.
-  - Delete any sentence that does not change what the reader does.
-  - Do not clear your throat ("it's worth noting", "let's dive in") or restate ("in
-    summary").
-  - Use bullets, bold and headers only where they help.
-  - Avoid rhythm tricks: lists of three, "it's not X, it's Y", em-dashes, rhetorical
-    questions.
-  - Do not stack hedges.
-  - Use a number or a name instead of "significant" or "various".
-  - Do not narrate the process ("I analyzed…"). Lead with the answer.
-- **Keep the signal with a raw report and a translated sister doc.** The working agent
-  writes a RAW report with no style rules in its prompt. Then the same agent thread
-  (same context, history and tool calls) gets one more user message that asks for a
-  translated version in this style. Keep both together, for example `report.raw.md` and
-  `report.md`. The translation adds no new facts, and every number comes from the raw
-  report.
-- **Send people the translated report.** The raw one is for agents and audit.
-- **Keep a reader's own preferences** (how they like decisions framed, what to lead
-  with) in their personal style skill, not here.
+## Make statements load one at a time (STE rules)
+
+- One instruction per sentence. One thought per sentence everywhere else.
+- Split instructions longer than about 20 words and other sentences longer than
+  about 25.
+- Put the warning or condition before the step it guards.
+- Keep "the" and "a".
+- Give each word one meaning, and pick one word per action.
+- Write procedures as direct commands, never as narration and never in the passive.
+- Avoid "-ing" words where you can.
+
+## Leave no sentence open to two readings (Global English)
+
+- Keep words like "only" and "not" next to the word they change.
+- Break up long noun strings.
+- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or
+  "which" to point at a whole clause.
+- Don't drop verbs, or the small words that show structure, such as "that".
+- Repeat the article in a series when it prevents a misread. Say which parts "and" or
+  "or" joins.
+- Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in
+  parentheses a full grammatical unit.
+- Call each thing by one name, everywhere.
+- Skip idioms, colloquialisms, Latin abbreviations, and metaphors.
+
+## Edit in place
+
+- **Fix the wrong sentence.** Do not append a note or gotcha that contradicts it.
+- **Document the contract, not one caller.** The README of a shared package does not
+  describe the setup of one consumer.
+- **Cut what is beside the point.** Side findings, open questions that do not test the
+  cause, and extra caveats hide the sentence that matters. If the user asks you to
+  shorten, the draft was too long. Fix the habit, not only that draft.
+
+## Voice and repo specifics
+
+- Apply the **unslop** skill to every doc this skill touches. That skill owns the
+  slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+- PR descriptions and commit messages are writing too. Every layer except Diátaxis
+  applies to them. A PR body is a briefing that a reviewer can read in under a minute.
+  Do not paste swarm logs, SHA lists, or metric tables. Link them.
+- Product UI strings are not documentation. Use your product's copy guidelines for
+  those.
+- Indent code snippets with tabs. Write real paths. Make every count or tree claim true
+  at the commit that lands it, and include the command that regenerates it.

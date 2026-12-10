@@ -39,8 +39,8 @@ that folder." If you cannot write that sentence, do not write the test.
 
 **Test behavior.** Assert on what a caller can observe: return values, saved state,
 output, and calls that cross a boundary (network, disk, clock). Replace a boundary with
-a fake or a local backend that implements the same interface. Do not mock, do not
-sleep, and do not assert on internal calls. In Python, `validating-python` checks this.
+a fake or a local backend that implements the same interface. Do not mock, do not sleep,
+and do not assert on internal calls. In Python, the personal rules check this.
 
 **Do not test brittle artifacts.** These break when the code changes shape but the
 behavior stays the same:

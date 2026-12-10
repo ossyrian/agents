@@ -11,17 +11,17 @@ files that it lacks, and follow the conventions that it already has.
 
 ## Defaults
 
-| Concern         | Default                                                                         |
-| --------------- | ------------------------------------------------------------------------------- |
-| Package manager | `uv`, always. Never `pip` or `poetry`. Commit `uv.lock`                         |
-| Layout          | `src/<package>/`                                                                |
-| Python version  | 3.14, unless the user names one                                                 |
-| Formatting      | `ruff format`                                                                   |
-| Linting         | `ruff check`, with every rule on and a reason for each rule turned off          |
-| Type checking   | `ty`, with every rule as an error and `# type: ignore` not respected           |
-| Project rules   | `ast-grep`, with rules in `.ast-grep/rules/`                                    |
-| Hooks           | `pre-commit`, with one local hook for each tool                                 |
-| Tests           | `pytest`                                                                        |
+| Concern         | Default                                                                |
+| --------------- | ---------------------------------------------------------------------- |
+| Package manager | `uv`, always. Never `pip` or `poetry`. Commit `uv.lock`                |
+| Layout          | `src/<package>/`                                                       |
+| Python version  | 3.14, unless the user names one                                        |
+| Formatting      | `ruff format`                                                          |
+| Linting         | `ruff check`, with every rule on and a reason for each rule turned off |
+| Type checking   | `ty`, with every rule as an error and `# type: ignore` not respected   |
+| Project rules   | `ast-grep`, with rules in `.ast-grep/rules/`                           |
+| Hooks           | `pre-commit`, with one local hook for each tool                        |
+| Tests           | `pytest`                                                               |
 
 ## Steps
 
@@ -43,17 +43,17 @@ project's `.pre-commit-config.yaml` without it.
 
 ## Templates
 
-| File                         | Purpose                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| `pyproject.toml`             | Project metadata, the `dev` dependency group, and the Ruff and ty config  |
+| File                         | Purpose                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `pyproject.toml`             | Project metadata, the `dev` dependency group, and the Ruff and ty config |
 | `.pre-commit-config.yaml`    | `ruff format`, `ruff check --fix`, `ty check` and `ast-grep scan`        |
-| `sgconfig.yml`               | Points ast-grep at `.ast-grep/rules/`                                     |
-| `.ast-grep/rules/.gitkeep`   | Keeps the rules directory, which ast-grep needs even when it is empty     |
-| `.python-version`            | The Python version that `uv` uses                                         |
-| `.gitignore`                 | Caches, the virtual environment, and `.env` files                         |
-| `README.md`                  | A title. Replace it                                                       |
-| `src/my_project/__init__.py` | `greet`, and a `main` entry point that prints a greeting                  |
-| `src/my_project/py.typed`    | Marks the package as typed                                                |
+| `sgconfig.yml`               | Points ast-grep at `.ast-grep/rules/`                                    |
+| `.ast-grep/rules/.gitkeep`   | Keeps the rules directory, which ast-grep needs even when it is empty    |
+| `.python-version`            | The Python version that `uv` uses                                        |
+| `.gitignore`                 | Caches, the virtual environment, and `.env` files                        |
+| `README.md`                  | A title. Replace it                                                      |
+| `src/my_project/__init__.py` | `greet`, and a `main` entry point that prints a greeting                 |
+| `src/my_project/py.typed`    | Marks the package as typed                                               |
 | `tests/test_smoke.py`        | The default tests, described below                                       |
 
 ## Default tests
@@ -69,9 +69,9 @@ or tests that read back a config value.
 ## Project rules
 
 Add an ast-grep rule to `.ast-grep/rules/` when the project has a standard that a tool
-can check, such as which module may create a client. Write a message that names the
-fix. Rules that hold in every repo belong in the personal rules instead. See
-`validating-python`.
+can check, such as which module may create a client. Write a message that names the fix.
+Rules that hold in every repo belong in the personal rules instead. See
+`rules/README.md` in the skills repo.
 
 ## Self-check
 
