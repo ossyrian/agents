@@ -1,0 +1,15 @@
+id: no-hand-rolled-retry
+language: python
+severity: warning
+message: Do not write a retry loop. Use tenacity, or the retries of the client that makes the call.
+rule:
+  any:
+    - kind: for_statement
+    - kind: while_statement
+  all:
+    - has:
+        kind: try_statement
+        stopBy: end
+    - has:
+        pattern: $M.sleep($$$)
+        stopBy: end

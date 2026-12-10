@@ -1,0 +1,8 @@
+[rules]
+all = "error"
+
+[analysis]
+respect-type-ignore-comments = false
+
+[terminal]
+error-on-warning = true

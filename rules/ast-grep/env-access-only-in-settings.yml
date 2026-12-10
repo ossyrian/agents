@@ -1,0 +1,19 @@
+id: env-access-only-in-settings
+language: python
+severity: warning
+message: Read environment variables only in a settings or config module, once, at startup. Pass the settings in everywhere else.
+rule:
+  any:
+    - pattern: os.environ
+    - pattern: os.getenv($$$)
+    - pattern: from os import $$$NAMES
+      has:
+        stopBy: end
+        regex: ^(environ|getenv)$
+ignores:
+  - "**/settings.py"
+  - "**/settings/**"
+  - "**/config.py"
+  - "**/manage.py"
+  - "**/wsgi.py"
+  - "**/asgi.py"

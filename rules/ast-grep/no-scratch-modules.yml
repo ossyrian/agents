@@ -1,0 +1,12 @@
+id: no-scratch-modules
+language: python
+severity: warning
+message: This looks like a scratch file. Put a probe under tests/, in a git-ignored directory, or delete it.
+rule:
+  kind: module
+files:
+  - "**/tmp.py"
+  - "**/temp.py"
+  - "**/scratch.py"
+  - "**/scratch_*.py"
+  - "**/test.py"

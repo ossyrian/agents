@@ -1,0 +1,20 @@
+id: no-code-comments
+language: python
+severity: warning
+message: >-
+  Code comments are banned. Make names and structure explain the code, and put
+  the reasoning in the commit message. If the comment warns against a mistake,
+  turn it into a lint rule or an API that makes the mistake impossible. Do not
+  suppress a lint or type error; fix the code. Docstrings are allowed. So are a
+  shebang, "# noqa: <CODES>" with nothing after the codes, "# pragma: ...",
+  formatter directives ("# fmt:", "# isort:", "# ruff:"), an encoding line and a
+  license header ("# SPDX-..." or "# Copyright ...").
+rule:
+  kind: comment
+  not:
+    regex: ^#(!|\s*noqa:\s*[A-Z]+[0-9]+(,\s*[A-Z]+[0-9]+)*$|\s*pragma:\s|\s*(fmt|isort|ruff):|.*-\*-\s*coding|\s*SPDX-|\s*Copyright\b)
+ignores:
+  - "**/migrations/**"
+  - "**/_generated/**"
+  - "**/generated/**"
+  - "**/*_pb2.py"

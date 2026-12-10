@@ -1,0 +1,17 @@
+id: no-environment-name-branching
+language: python
+severity: warning
+message: Do not branch on the name of the environment. Add a setting for the behavior that differs, and branch on that setting.
+rule:
+  kind: comparison_operator
+  all:
+    - has:
+        stopBy: end
+        kind: string
+        regex: ^["'](prod|production|staging|stage|preprod|dev|development|local|qa)["']$
+    - has:
+        stopBy: end
+        any:
+          - kind: identifier
+          - kind: attribute
+        regex: (?i)env|stage|deploy

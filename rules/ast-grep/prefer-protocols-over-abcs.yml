@@ -1,0 +1,43 @@
+id: prefer-protocols-over-abcs
+language: python
+severity: warning
+message: >-
+  This ABC has only abstract members, so it only describes a shape. Use a
+  typing.Protocol instead, and define it next to the code that consumes it.
+  Keep an ABC only if it gives shared behavior through concrete methods, if
+  callers must check it with isinstance(), or if implementing it is a promise
+  that a class with the same methods does not make.
+utils:
+  abstract-member:
+    kind: decorated_definition
+    has:
+      kind: decorator
+      regex: ^@(abc\.)?abstractmethod$
+  concrete-member:
+    any:
+      - kind: function_definition
+      - kind: decorated_definition
+        not:
+          matches: abstract-member
+      - kind: expression_statement
+        has:
+          kind: assignment
+          regex: "="
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    regex: ^\(((abc\.)?ABC|metaclass=(abc\.)?ABCMeta)\)$
+  all:
+    - has:
+        field: body
+        kind: block
+        has:
+          matches: abstract-member
+    - not:
+        has:
+          field: body
+          kind: block
+          has:
+            matches: concrete-member

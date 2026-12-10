@@ -1,0 +1,30 @@
+id: properties-not-accessors
+language: python
+severity: warning
+message: Use a @property, and a @<name>.setter if the value can change, instead of a get_ or set_ method that only reads or writes an attribute.
+rule:
+  kind: function_definition
+  inside:
+    kind: class_definition
+    stopBy: end
+  any:
+    - all:
+        - has:
+            field: name
+            regex: ^get_
+        - has:
+            field: parameters
+            regex: '^\(self\)$'
+        - has:
+            field: body
+            regex: '^return self\.\w+$'
+    - all:
+        - has:
+            field: name
+            regex: ^set_
+        - has:
+            field: parameters
+            regex: '^\(self, \w+(: [^,)]+)?\)$'
+        - has:
+            field: body
+            regex: '^self\.\w+ = \w+$'

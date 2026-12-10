@@ -1,0 +1,17 @@
+id: no-generic-module-names
+language: python
+severity: warning
+message: This module name says nothing about its responsibility. Name the module for what its code does, and put the code beside the code it serves.
+rule:
+  kind: module
+files:
+  - "**/utils.py"
+  - "**/utils/**/*.py"
+  - "**/util.py"
+  - "**/util/**/*.py"
+  - "**/helpers.py"
+  - "**/helpers/**/*.py"
+  - "**/helper.py"
+  - "**/common.py"
+  - "**/common/**/*.py"
+  - "**/misc.py"

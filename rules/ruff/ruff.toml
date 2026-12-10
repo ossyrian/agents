@@ -1,0 +1,54 @@
+# The base of the personal Ruff config. tau-rules extends it with the
+# project's own settings, so a rule that the project turns off stays off.
+# Globs start with /**/ because Ruff resolves relative globs against this
+# directory, not against the repo.
+
+[lint]
+select = ["ALL"]
+preview = true
+explicit-preview-rules = true
+extend-select = [
+    "DOC102",  # documented parameter not in the signature
+    "DOC202",  # Returns section on a function that returns nothing
+    "DOC403",  # Yields section on a function that does not yield
+    "DOC502",  # documented exception that the function does not raise
+    "PLR1702", # too many nested blocks
+]
+ignore = [
+    "CPY001",  # copyright header on every file
+    "COM812",  # the repo's formatter owns layout
+    "ISC001",
+    "E501",
+    "W191",
+    "E111",
+    "E114",
+    "E117",
+    "D206",
+    "D300",
+    "Q",       # the repo's formatter owns quote style
+    "I",       # import order needs the repo's first-party packages, which this file cannot see
+    "D1",      # docstrings only where they say something the code cannot
+    "PLR0913", # PLR0917 limits positional arguments; keyword-only ones are free
+    "TC001",   # pydantic and dataclasses need their annotations at runtime
+    "TC002",
+    "TC003",
+]
+
+[lint.per-file-ignores]
+"/**/tests/**" = [
+    "S101",    # pytest uses assert
+    "PLR2004", # literal values are fine in tests
+    "INP001",  # tests need not be a package
+    "S105",    # fake credentials are fine in tests
+    "S106",
+    "FBT001",  # pytest passes test arguments by name
+    "PLR0917",
+]
+"/**/test_*.py" = ["S101", "PLR2004", "INP001", "S105", "S106", "FBT001", "PLR0917"]
+"/**/conftest.py" = ["S101", "PLR2004", "INP001", "S105", "S106", "FBT001", "PLR0917"]
+
+[lint.pydocstyle]
+convention = "pep257"
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"

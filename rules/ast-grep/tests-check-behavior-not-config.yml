@@ -1,0 +1,117 @@
+id: tests-check-behavior-not-config
+language: python
+severity: warning
+message: >-
+  This test asserts that a setting, constant or enum value equals a literal. It
+  only repeats the declaration, so it fails when the config changes and passes
+  when the behavior breaks. Assert what the code does with the value instead:
+  set the value in the test, run the code, and check the result.
+utils:
+  config-value:
+    any:
+      - regex: ^(get_\w*(settings|config)|\w*(Settings|Config))\(\)(\.\w+|\[[^\[\]]+\])+$
+      - regex: ^(\w+\.)*[A-Z][A-Z0-9_]+(\.value|\[[^\[\]]+\])?$
+      - regex: ^(len|sorted|set|list|tuple|frozenset)\((\w+\.)*[A-Z][A-Z0-9_]+\)$
+      - matches: global-config-access
+      - kind: call
+        regex: ^(len|sorted|set|list|tuple|frozenset)\(
+        has:
+          field: arguments
+          has:
+            matches: global-config-access
+  global-config-access:
+    regex: ^(settings|config|conf|cfg)(\.\w+|\[[^\[\]]+\])+$
+    not:
+      inside:
+        kind: function_definition
+        stopBy: end
+        has:
+          stopBy: end
+          any:
+            - kind: assignment
+              has:
+                field: left
+                regex: (^|[,(\[]\s*)(settings|config|conf|cfg)\s*($|[,)\]])
+              not:
+                has:
+                  field: right
+                  regex: ^\w*(Settings|Config)\(\)$
+            - kind: as_pattern_target
+              regex: ^(settings|config|conf|cfg)$
+            - kind: for_statement
+              has:
+                field: left
+                regex: (^|[,(\[]\s*)(settings|config|conf|cfg)\s*($|[,)\]])
+  literal:
+    any:
+      - kind: string
+        not:
+          has:
+            kind: interpolation
+      - kind: concatenated_string
+        not:
+          has:
+            kind: interpolation
+            stopBy: end
+      - kind: integer
+      - kind: float
+      - kind: "true"
+      - kind: "false"
+      - kind: none
+      - kind: unary_operator
+        has:
+          field: argument
+          any:
+            - kind: integer
+            - kind: float
+      - any:
+          - kind: list
+          - kind: tuple
+          - kind: set
+          - kind: dictionary
+        not:
+          has:
+            stopBy: end
+            any:
+              - kind: identifier
+              - kind: call
+              - kind: attribute
+rule:
+  any:
+    - kind: comparison_operator
+      inside:
+        kind: assert_statement
+      all:
+        - has:
+            matches: config-value
+        - has:
+            matches: literal
+    - kind: assert_statement
+      has:
+        any:
+          - matches: config-value
+          - kind: not_operator
+            has:
+              field: argument
+              matches: config-value
+    - kind: call
+      has:
+        field: function
+        regex: ^self\.assert\w+$
+      all:
+        - has:
+            field: arguments
+            has:
+              matches: config-value
+        - any:
+            - has:
+                field: arguments
+                has:
+                  matches: literal
+            - has:
+                field: function
+                regex: ^self\.assert(True|False|IsNone|IsNotNone)$
+files:
+  - "**/tests/**/*.py"
+  - "**/test_*.py"
+  - "**/*_test.py"

@@ -1,0 +1,15 @@
+id: no-history-in-docstrings
+language: python
+severity: warning
+message: A docstring says what the code does now. Put tickets, pull requests, phases and the history of the change in the commit message.
+rule:
+  kind: string
+  inside:
+    kind: expression_statement
+  any:
+    - regex: \b([Pp]hase \d+[a-z]?|POC|[Pp]rototype|ERD|PR ?#?\d+)\b
+    - regex: (^|\s)#\d{3,}\b
+    - all:
+        - regex: \b[A-Z][A-Z0-9]{1,9}-\d+\b
+        - not:
+            regex: \b(UTF|SHA|ISO|RFC|CVE|GHSA|PEP|AES|ECMA|IEEE|HTTP|TLS)-\d

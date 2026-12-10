@@ -1,0 +1,27 @@
+id: tests-use-fakes
+language: python
+severity: warning
+message: Test behavior through a fake or a local backend. Do not mock, and do not assert on internal calls.
+rule:
+  any:
+    - kind: import_from_statement
+      has:
+        field: module_name
+        regex: ^(unittest\.mock|mock|pytest_mock)$
+    - kind: import_statement
+      has:
+        kind: dotted_name
+        regex: ^(unittest\.mock|mock|pytest_mock)$
+    - kind: attribute
+      has:
+        field: attribute
+        regex: ^assert_(called|awaited|any_call|any_await|has_calls|has_awaits|not_called|not_awaited)
+    - kind: identifier
+      regex: ^mocker$
+      inside:
+        kind: parameters
+files:
+  - "**/tests/**/*.py"
+  - "**/test_*.py"
+  - "**/*_test.py"
+  - "**/conftest.py"
