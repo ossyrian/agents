@@ -1,0 +1,10 @@
+id: go-use-slices-delete
+language: go
+severity: warning
+message: >-
+  This removes an element by appending the tail to the head. Call
+  slices.Delete, which says what it does and clears the vacated slot.
+rule:
+  any:
+    - pattern: "append($S[:$I], $S[$I+1:]...)"
+    - pattern: "append($S[:$I:$I], $S[$I+1:]...)"

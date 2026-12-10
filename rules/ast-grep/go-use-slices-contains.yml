@@ -1,0 +1,11 @@
+id: go-use-slices-contains
+language: go
+severity: warning
+message: >-
+  This loop reports whether a slice holds a value. Call slices.Contains, or
+  strings.Contains for a string. Delete the helper that wraps the loop.
+rule:
+  any:
+    - pattern: "for _, $X := range $L { if $X == $V { return true } }"
+    - pattern: "for _, $X := range $L { if $V == $X { return true } }"
+    - pattern: "for $I := range $L { if $L[$I] == $V { return true } }"

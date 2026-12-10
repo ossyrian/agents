@@ -1,0 +1,44 @@
+id: go-no-forwarding-methods
+language: go
+severity: warning
+message: >-
+  This method only forwards the call to a field of its receiver. It adds a
+  layer and a name and nothing else. Let the caller call the field, or embed
+  the field so its methods are promoted.
+utils:
+  forward:
+    any:
+      - pattern: return $R.$F.$M($$$)
+      - pattern: $R.$F.$M($$$)
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        field: receiver
+        has:
+          kind: parameter_declaration
+          has:
+            field: name
+            pattern: $R
+    - has:
+        field: body
+        has:
+          kind: statement_list
+          any:
+            - all:
+                - not:
+                    has:
+                      nthChild: 2
+                - has:
+                    nthChild: 1
+                    matches: forward
+            - all:
+                - not:
+                    has:
+                      nthChild: 3
+                - has:
+                    nthChild: 1
+                    pattern: "if $R.$F == nil { return $$$ }"
+                - has:
+                    nthChild: 2
+                    matches: forward

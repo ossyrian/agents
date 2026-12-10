@@ -1,0 +1,11 @@
+id: go-use-slices-sort
+language: go
+severity: warning
+message: >-
+  The sort package predates generics. Call slices.Sort, slices.SortFunc or
+  slices.SortStableFunc. To sort map keys, call slices.Sorted(maps.Keys(m)).
+rule:
+  kind: call_expression
+  has:
+    field: function
+    regex: ^sort\.(Strings|Ints|Float64s|Slice|SliceStable|Sort|Stable)$

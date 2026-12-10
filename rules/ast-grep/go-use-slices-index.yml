@@ -1,0 +1,11 @@
+id: go-use-slices-index
+language: go
+severity: warning
+message: >-
+  This loop finds the index of a value in a slice. Call slices.Index, or
+  slices.IndexFunc when the match is not a plain ==.
+rule:
+  any:
+    - pattern: "for $I, $X := range $L { if $X == $V { return $I } }"
+    - pattern: "for $I, $X := range $L { if $V == $X { return $I } }"
+    - pattern: "for $I, $X := range $L { if $X == $V { $IDX = $I } }"

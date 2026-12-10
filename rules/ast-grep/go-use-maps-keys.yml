@@ -1,0 +1,8 @@
+id: go-use-maps-keys
+language: go
+severity: warning
+message: >-
+  This loop collects the keys of a map. Call slices.Sorted(maps.Keys(m)) for
+  sorted keys, or slices.Collect(maps.Keys(m)).
+rule:
+  pattern: "for $K := range $M { $S = append($S, $K) }"

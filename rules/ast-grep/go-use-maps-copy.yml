@@ -1,0 +1,8 @@
+id: go-use-maps-copy
+language: go
+severity: warning
+message: >-
+  This loop copies one map into another. Call maps.Copy, or maps.Clone for a
+  fresh map.
+rule:
+  pattern: "for $K, $V := range $SRC { $DST[$K] = $V }"

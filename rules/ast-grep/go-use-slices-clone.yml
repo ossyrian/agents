@@ -1,0 +1,10 @@
+id: go-use-slices-clone
+language: go
+severity: warning
+message: >-
+  This copies a slice by appending it to an empty one. Call slices.Clone. Use
+  maps.Clone for a map.
+rule:
+  any:
+    - pattern: "append([]$T{}, $S...)"
+    - pattern: "append([]$T(nil), $S...)"

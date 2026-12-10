@@ -1,0 +1,18 @@
+id: go-no-code-comments
+language: go
+severity: warning
+message: >-
+  Code comments are banned. Make names and structure explain the code, and put
+  the reasoning in the commit message. If the comment warns against a mistake,
+  turn it into a lint rule, a test or an API that makes the mistake impossible.
+  Doc comments on declarations are allowed, and so are compiler directives
+  ("//go:", "//nolint:").
+rule:
+  kind: comment
+  not:
+    regex: ^//(go:|nolint:)
+  inside:
+    stopBy: end
+    kind: block
+ignores:
+  - "**/testdata/**"

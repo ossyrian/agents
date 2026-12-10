@@ -1,0 +1,11 @@
+id: go-use-cmp-or
+language: go
+severity: warning
+message: >-
+  This picks a default for an empty value by hand. Write cmp.Or(value,
+  default), which returns its first non-zero argument.
+rule:
+  any:
+    - pattern: 'if $X == "" { $X = $Y }'
+    - pattern: "if $X == 0 { $X = $Y }"
+    - pattern: 'if $V := $E; $V != "" { return $V }'

@@ -1,0 +1,22 @@
+id: go-use-errors-new
+language: go
+severity: warning
+message: >-
+  fmt.Errorf with no verbs formats nothing. Call errors.New, or return a
+  package-level error value.
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        regex: ^fmt\.Errorf$
+    - has:
+        field: arguments
+        all:
+          - has:
+              kind: interpreted_string_literal
+              not:
+                regex: "%"
+          - not:
+              has:
+                nthChild: 2

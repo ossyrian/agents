@@ -1,0 +1,11 @@
+id: go-no-generic-package-names
+language: go
+severity: warning
+message: >-
+  This package name says nothing about what the package provides. Name the
+  package for its domain, or move the code beside the code it serves.
+rule:
+  kind: package_identifier
+  regex: ^(util|utils|common|misc|helpers?|core|base|types|interfaces|shared)$
+  inside:
+    kind: package_clause
