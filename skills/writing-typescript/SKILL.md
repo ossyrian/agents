@@ -52,8 +52,9 @@ report done.
 | `Promise.all` fails fast; use `allSettled` when partial results are fine              | none                                                           | Sharp edges: Promise.all vs Promise.allSettled           |
 | No native `number` for money or financial math                                        | none                                                           | Sharp edges: Money and Currency                          |
 | Use `unknown`, not `any`                                                              | `@typescript-eslint/no-explicit-any`                           | [Type safety](#type-safety)                              |
-| No type assertion without runtime validation or an explaining comment                 | `@typescript-eslint/consistent-type-assertions`                | Type safety                                              |
-| Use `!` sparingly, with a comment                                                     | `@typescript-eslint/no-non-null-assertion`                     | Type safety                                              |
+| No type assertion without runtime validation                                          | `@typescript-eslint/consistent-type-assertions`                | Type safety                                              |
+| No `!` non-null assertion. Narrow the type instead                                    | `@typescript-eslint/no-non-null-assertion`                     | Type safety                                              |
+| No code comments. Names and structure explain the code                                | none                                                           | [Documentation](#documentation)                          |
 | Enable full strict mode plus extra checks                                             | `tsc`                                                          | [Compiler config](references/compiler-config.md)         |
 
 ### Preferences
@@ -538,37 +539,50 @@ function parseJSON(json: string): any { ... }
 
 ### Type Assertions
 
-**Only for TypeScript system limitations. Always include a comment explaining why.**
+**Only for TypeScript system limitations, such as a DOM API that returns a wider type
+than you know you have.** Do not assert to silence a type error, and never assert twice
+to escape the type system. Validate the data, or narrow it with a type guard.
+
+Acceptable: the DOM API cannot know the element type.
 
 ```typescript
-// OK: DOM API limitation — we know the element type
 const input = document.getElementById('email') as HTMLInputElement;
+```
 
-// BAD: assertion to suppress a type error
-const user = data as User; // no runtime validation
+Bad: no runtime validation.
 
-// BAD: double assertion to escape the type system
+```typescript
+const user = data as User;
 const value = (someValue as any) as TargetType;
 ```
 
 ### Non-null Assertion (!)
 
-**Sparingly, with a comment justifying it.**
+**Do not use it. Narrow the type, or make the value impossible to be absent.**
+
+Bad: hides a real potential null.
 
 ```typescript
-// OK (with comment): known initialization pattern
-class Service {
-  private connection!: Connection;
-  // initialized in async init() called by constructor
+const value = map.get(key)!;
+```
 
-  constructor() { this.init(); }
-  private async init(): Promise<void> {
-    this.connection = await createConnection();
+Good: handle the absent case.
+
+```typescript
+const value = map.get(key);
+if (value === undefined) throw new Error(`missing key: ${key}`);
+```
+
+Good: build the object with its connection, so the field is never unset.
+
+```typescript
+class Service {
+  private constructor(private readonly connection: Connection) {}
+
+  static async create(): Promise<Service> {
+    return new Service(await createConnection());
   }
 }
-
-// BAD: hiding a real potential null
-const value = map.get(key)!; // what if key doesn't exist?
 ```
 
 ### Type Guards
@@ -654,11 +668,18 @@ import type { User, UserData } from './types';
 
 ## Documentation
 
+### No Code Comments
+
+**Do not write code comments.** Make names and structure explain the code, and put the
+reasoning in the commit message. If a comment would warn against a mistake, make the
+mistake impossible with a type, an API or a lint rule.
+
 ### Doc Comments for Public APIs
 
 **Write a doc comment on an exported function or type only when it says what the name
 and types do not:** units, valid ranges, side effects, error conditions, or an example.
-Do not repeat the signature. For the comment rules, see `writing-code-comments`.
+Do not repeat the signature. A doc comment is not a code comment, and it holds no
+history.
 
 ```typescript
 // BAD: repeats the names and types

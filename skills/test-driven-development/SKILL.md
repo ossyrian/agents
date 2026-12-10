@@ -38,8 +38,9 @@ A test states one behavior in one sentence: "a returned folder path moves the fi
 that folder." If you cannot write that sentence, do not write the test.
 
 **Test behavior.** Assert on what a caller can observe: return values, saved state,
-output, and calls that cross a boundary (network, disk, clock). Mock only at those
-boundaries.
+output, and calls that cross a boundary (network, disk, clock). Replace a boundary with
+a fake or a local backend that implements the same interface. Do not mock, do not
+sleep, and do not assert on internal calls. In Python, `validating-python` checks this.
 
 **Do not test brittle artifacts.** These break when the code changes shape but the
 behavior stays the same:
@@ -75,9 +76,13 @@ describe("fetchWithRetry", () => {
     { name: "stops at a limit of 1", retryLimit: 1, expectedCalls: 1 },
     { name: "stops at a limit of 3", retryLimit: 3, expectedCalls: 3 },
   ])("$name", async ({ retryLimit, expectedCalls }) => {
-    const request = vi.fn().mockRejectedValue(new Error("down"));
+    let calls = 0;
+    const request = async () => {
+      calls += 1;
+      throw new Error("down");
+    };
     await expect(fetchWithRetry(request, { retryLimit })).rejects.toThrow("down");
-    expect(request).toHaveBeenCalledTimes(expectedCalls);
+    expect(calls).toBe(expectedCalls);
   });
 });
 ```
@@ -104,7 +109,7 @@ it("rejects a signup with a disposable email domain", () => {
 });
 ```
 
-A test that cannot fail is also wrong. Do not assert on constants or on your own mocks.
+A test that cannot fail is also wrong. Do not assert on constants or on your own fakes.
 
 ## Existing code: change tests before you add them
 
@@ -156,7 +161,7 @@ output.
 **Do not force a table when** the cases need different setup or different flows. Write
 separate tests.
 
-**If a table is hard to write, fix the code.** Rows that need different mocks, a
+**If a table is hard to write, fix the code.** Rows that need different fakes, a
 specific order, or shared state mean the code is inconsistent. Split the function, give
 it one signature, and move the side effects to the edge. Then the table fits.
 

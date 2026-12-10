@@ -18,7 +18,8 @@ This skill decides **what kind of change to make**. Other skills decide the rest
 
 - `writing-maintainable-code`: how code reads and behaves (names, files, helpers, error
   handling, contracts).
-- `writing-code-comments`: comments and doc comments.
+- Validation skills, such as `validating-python`: rules that tools check while you edit
+  and when you commit.
 - `writing-commit-messages`: commit messages, in the conventional commits format.
 - `test-driven-development`: tests.
 - `technical-writing`: how prose reads.
@@ -109,7 +110,7 @@ the model still needs the rework." This applies to every kind of change, not onl
   back and forth is a good outcome.
 - **Nobody to ask** (a pipeline, subagent or unattended run): write your assumption in
   the PR or report, and take the choice that is easiest to undo.
-- **Tiny changes skip the research.** A typo, rename, comment or one-line config value
+- **Tiny changes skip the research.** A typo, rename or one-line config value
   does not need a history or ticket search.
 
 ## 4. Write for the person who maintains it
@@ -122,10 +123,10 @@ description, and the code. Give them what they need to judge the change quickly.
   elsewhere. One or two sentences are enough.
 - **Keep the diff on one purpose.** Put a rework, a rename or a cleanup you spotted in
   its own change, or ask first. A reviewer cannot check a mixed diff.
-- **Make the code explain itself.** Names, structure and sibling patterns come before
-  comments. See `writing-maintainable-code`.
-- **Keep history out of the code.** Put the reasoning, rejected alternatives and test
-  evidence in the commit body, not in comments. See `writing-code-comments` and
+- **Make the code explain itself** with names, structure and sibling patterns. See
+  `writing-maintainable-code`.
+- **Keep history out of the code.** Code comments are banned. Put the reasoning,
+  rejected alternatives and test evidence in the commit body. See
   `writing-commit-messages`.
 - **Write prose for a reader who is new to the topic,** following `technical-writing`.
   Lead with the point, and cut what does not change what the reader does.
