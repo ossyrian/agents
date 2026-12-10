@@ -1,0 +1,29 @@
+id: go-log-or-return
+language: go
+severity: warning
+message: >-
+  This error is logged and returned, so it is logged again wherever it is
+  handled. Return it with context, or log it and stop.
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    regex: \berr\s*!=\s*nil
+  all:
+    - has:
+        field: consequence
+        has:
+          stopBy: end
+          kind: call_expression
+          has:
+            field: function
+            regex: (?i)(^|\.)(log|slog|logger)\.(Print|Error|Warn|Info|Debug|Log)
+    - has:
+        field: consequence
+        has:
+          stopBy: end
+          kind: return_statement
+          has:
+            stopBy: end
+            kind: identifier
+            regex: ^err$

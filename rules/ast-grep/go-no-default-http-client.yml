@@ -1,0 +1,33 @@
+id: go-no-default-http-client
+language: go
+severity: warning
+message: >-
+  The default HTTP client has no timeout, so a slow server hangs the call
+  forever. Build an *http.Client with Timeout set and pass it in.
+rule:
+  any:
+    - pattern:
+        context: var _ = http.Get($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = http.Head($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = http.Post($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = http.PostForm($$$)
+        selector: call_expression
+    - kind: selector_expression
+      regex: ^http\.DefaultClient$
+    - kind: composite_literal
+      has:
+        field: type
+        regex: ^http\.Client$
+      not:
+        has:
+          stopBy: end
+          kind: keyed_element
+          regex: '^Timeout\s*:'
+ignores:
+  - "**/*_test.go"

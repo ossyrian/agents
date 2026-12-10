@@ -1,0 +1,13 @@
+id: go-use-strconv
+language: go
+severity: warning
+message: >-
+  fmt.Sprintf with a single verb is a slow conversion. Use strconv.Itoa,
+  strconv.FormatBool, or the value itself for a string.
+rule:
+  pattern:
+    context: var _ = fmt.Sprintf($F, $X)
+    selector: call_expression
+constraints:
+  F:
+    regex: ^"%[dst]"$

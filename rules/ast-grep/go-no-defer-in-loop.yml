@@ -1,0 +1,16 @@
+id: go-no-defer-in-loop
+language: go
+severity: warning
+message: >-
+  A deferred call runs when the function returns, not at the end of each
+  iteration, so resources pile up. Move the loop body into a function and
+  defer inside it.
+rule:
+  kind: defer_statement
+  inside:
+    kind: for_statement
+    stopBy:
+      any:
+        - kind: func_literal
+        - kind: function_declaration
+        - kind: method_declaration

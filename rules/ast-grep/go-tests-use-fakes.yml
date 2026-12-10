@@ -1,0 +1,11 @@
+id: go-tests-use-fakes
+language: go
+severity: warning
+message: >-
+  Do not mock. Test through a fake implementation of the interface, or a
+  local backend, and assert on behavior, not on calls.
+rule:
+  kind: import_spec
+  has:
+    field: path
+    regex: ^"(github\.com/stretchr/testify/mock|github\.com/golang/mock/gomock|go\.uber\.org/mock/gomock|github\.com/vektra/mockery.*)"$

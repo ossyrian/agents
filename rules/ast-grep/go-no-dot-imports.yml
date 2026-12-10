@@ -1,0 +1,13 @@
+id: go-no-dot-imports
+language: go
+severity: warning
+message: >-
+  A dot import hides which package a name comes from. Import the package by
+  name and qualify the calls.
+rule:
+  kind: import_spec
+  has:
+    field: name
+    kind: dot
+ignores:
+  - "**/*_test.go"

@@ -1,0 +1,18 @@
+id: go-no-get-prefix
+language: go
+severity: warning
+message: >-
+  Go getters drop the Get prefix: user.Name() reads better than
+  user.GetName(). Name the method for the value it returns.
+rule:
+  kind: method_declaration
+  has:
+    field: name
+    regex: ^Get[A-Z]
+  not:
+    has:
+      field: parameters
+      has:
+        kind: parameter_declaration
+ignores:
+  - "**/*.pb.go"

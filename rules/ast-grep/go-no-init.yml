@@ -1,0 +1,11 @@
+id: go-no-init
+language: go
+severity: warning
+message: >-
+  init runs implicitly, cannot return an error, and hides setup from
+  tests. Build the dependency in a constructor and pass it in.
+rule:
+  kind: function_declaration
+  has:
+    field: name
+    regex: ^init$

@@ -1,4 +1,4 @@
-id: no-code-comments
+id: python-no-code-comments
 language: python
 severity: warning
 message: >-

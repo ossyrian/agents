@@ -1,0 +1,26 @@
+id: python-no-pass-through-wrappers
+language: python
+severity: warning
+message: >-
+  This public function only calls a private one with the same arguments. It
+  adds a jump and nothing else. Put the logic in the public function and delete
+  the private one. Keep the pair only when a framework needs this callsite.
+rule:
+  kind: function_definition
+  not:
+    inside:
+      kind: decorated_definition
+  any:
+    - pattern: "def $F($$$P): return $G($$$P)"
+    - pattern: "def $F($$$P): $G($$$P)"
+    - pattern: "def $F(self, $$$P): return self.$G($$$P)"
+    - pattern: "def $F(self, $$$P): self.$G($$$P)"
+    - pattern: "def $F(self): return self.$G()"
+    - pattern: "def $F(self): self.$G()"
+constraints:
+  F:
+    regex: ^[^_]
+    not:
+      regex: ^test
+  G:
+    regex: ^_[^_]

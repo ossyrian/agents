@@ -1,4 +1,4 @@
-id: no-history-in-docstrings
+id: python-no-history-in-docstrings
 language: python
 severity: warning
 message: A docstring says what the code does now. Put tickets, pull requests, phases and the history of the change in the commit message.

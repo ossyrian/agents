@@ -1,0 +1,26 @@
+id: go-env-only-in-config
+language: go
+severity: warning
+message: >-
+  Read environment variables only in the config package or main, once, at
+  startup. Pass the parsed settings to the code that needs them.
+rule:
+  any:
+    - pattern:
+        context: var _ = os.Getenv($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = os.LookupEnv($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = os.Environ()
+        selector: call_expression
+ignores:
+  - "**/*_test.go"
+  - "**/config/**"
+  - "**/configs/**"
+  - "**/settings/**"
+  - "**/config.go"
+  - "**/config_*.go"
+  - "**/*_config.go"
+  - "**/main.go"

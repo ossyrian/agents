@@ -1,0 +1,26 @@
+id: go-slog-stable-messages
+language: go
+severity: warning
+message: >-
+  A formatted log message changes with every value, so logs cannot be
+  grouped. Keep the message fixed and pass the values as attributes:
+  slog.Info("loaded items", "count", n).
+rule:
+  any:
+    - pattern:
+        context: var _ = $L.$M(fmt.Sprintf($$$A), $$$B)
+        selector: call_expression
+    - pattern:
+        context: var _ = $L.$M(fmt.Sprintf($$$A))
+        selector: call_expression
+    - pattern:
+        context: var _ = $L.$M($C, fmt.Sprintf($$$A), $$$B)
+        selector: call_expression
+    - pattern:
+        context: var _ = $L.$M($C, fmt.Sprintf($$$A))
+        selector: call_expression
+constraints:
+  L:
+    regex: (?i)(^|\.)(slog|log|logger|lg|l)$
+  M:
+    regex: ^(Debug|Info|Warn|Error)(Context)?$

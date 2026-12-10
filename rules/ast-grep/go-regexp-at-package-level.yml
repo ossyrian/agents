@@ -1,0 +1,25 @@
+id: go-regexp-at-package-level
+language: go
+severity: warning
+message: >-
+  This compiles a fixed regexp on every call. Compile it once in a
+  package-level var with regexp.MustCompile.
+rule:
+  pattern:
+    context: var _ = regexp.$F($P)
+    selector: call_expression
+  inside:
+    stopBy: end
+    any:
+      - kind: function_declaration
+      - kind: method_declaration
+      - kind: func_literal
+constraints:
+  F:
+    regex: ^(Must)?Compile(POSIX)?$
+  P:
+    any:
+      - kind: interpreted_string_literal
+      - kind: raw_string_literal
+ignores:
+  - "**/*_test.go"

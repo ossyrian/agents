@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Symlink each tool directory in this repo's rules/ (ast-grep/, ruff/, ty/)
+# into a target directory, one link per tool.
+#
+# Usage: sync-rules [--dry-run] [TARGET_DIR]
+#   TARGET_DIR defaults to ~/.pi/agent/rules
+#
+# - Creates or updates links for every tool directory under SOURCE_DIR.
+# - Replaces existing symlinks with the same name, even if they point elsewhere.
+# - Never touches real files or directories; those are reported and skipped.
+# - Removes symlinks in TARGET_DIR that point into SOURCE_DIR but no longer
+#   match a current tool directory (renamed or deleted).
+
+set -euo pipefail
+
+if ((BASH_VERSINFO[0] < 4)); then
+	echo "sync-rules needs bash 4+ (found $BASH_VERSION); try: brew install bash" >&2
+	exit 1
+fi
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source_dir="${RULES_SOURCE:-$script_dir/rules}"
+
+dry_run=false
+target_dir=""
+for arg in "$@"; do
+	case "$arg" in
+	-n | --dry-run) dry_run=true ;;
+	-h | --help)
+		sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+		exit 0
+		;;
+	-*)
+		echo "unknown option: $arg" >&2
+		exit 2
+		;;
+	*) target_dir="$arg" ;;
+	esac
+done
+target_dir="${target_dir:-$HOME/.pi/agent/rules}"
+
+run() {
+	if $dry_run; then
+		echo "  (dry run) $*"
+	else
+		"$@"
+	fi
+}
+
+if [[ ! -d "$source_dir" ]]; then
+	echo "source directory not found: $source_dir" >&2
+	exit 1
+fi
+source_dir="$(cd "$source_dir" && pwd)"
+run mkdir -p "$target_dir"
+
+# Collect tool directories as name -> absolute path.
+declare -A tools=()
+while IFS= read -r -d '' tool_path; do
+	tools[$(basename "$tool_path")]="$tool_path"
+done < <(find "$source_dir" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -print0)
+
+if [[ ${#tools[@]} -eq 0 ]]; then
+	echo "no rule directories found in $source_dir" >&2
+	exit 1
+fi
+
+# Link each tool directory.
+for name in $(printf '%s\n' "${!tools[@]}" | sort); do
+	src="${tools[$name]}"
+	link="$target_dir/$name"
+	if [[ -L "$link" ]]; then
+		current="$(readlink "$link")"
+		if [[ "$current" == "$src" ]]; then
+			echo "ok      $name"
+			continue
+		fi
+		echo "update  $name ($current -> $src)"
+		run ln -sfn "$src" "$link"
+	elif [[ -e "$link" ]]; then
+		echo "skip    $name (not a symlink, left alone)" >&2
+	else
+		echo "link    $name -> $src"
+		run ln -s "$src" "$link"
+	fi
+done
+
+# Remove stale links that point into the source but aren't current tool directories.
+for link in "$target_dir"/* "$target_dir"/.[!.]*; do
+	[[ -L "$link" ]] || continue
+	dest="$(readlink "$link")"
+	[[ "$dest" == "$source_dir" || "$dest" == "$source_dir"/* ]] || continue
+	name="$(basename "$link")"
+	if [[ "${tools[$name]:-}" != "$dest" ]]; then
+		echo "remove  $name (stale -> $dest)"
+		run rm "$link"
+	fi
+done

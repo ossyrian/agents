@@ -1,0 +1,45 @@
+id: go-mixed-caps
+language: go
+severity: warning
+message: >-
+  Go names use MixedCaps, never underscores or ALL_CAPS. Capitalization
+  already controls export. Write MaxSize or maxSize. Test names such as
+  TestParse_Empty are the exception.
+utils:
+  underscored:
+    regex: ^[A-Za-z0-9]+_[A-Za-z0-9_]*$
+rule:
+  all:
+    - any:
+        - kind: const_spec
+          has:
+            field: name
+            matches: underscored
+        - kind: var_spec
+          has:
+            field: name
+            matches: underscored
+        - kind: type_spec
+          has:
+            field: name
+            matches: underscored
+        - kind: function_declaration
+          has:
+            field: name
+            matches: underscored
+            not:
+              regex: ^(Test|Benchmark|Example|Fuzz)
+        - kind: method_declaration
+          has:
+            field: name
+            matches: underscored
+    - not:
+        inside:
+          stopBy: end
+          kind: source_file
+          has:
+            kind: comment
+            regex: ^// Code generated .* DO NOT EDIT\.$
+ignores:
+  - "**/*.pb.go"
+  - "**/zz_generated*.go"

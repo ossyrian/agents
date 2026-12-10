@@ -1,0 +1,17 @@
+id: go-context-key-type
+language: go
+severity: warning
+message: >-
+  A plain string or number context key collides with any other package that
+  uses the same value. Declare an unexported key type, such as
+  type userKey struct{}, and use userKey{}.
+rule:
+  pattern:
+    context: var _ = context.WithValue($C, $K, $V)
+    selector: call_expression
+constraints:
+  K:
+    any:
+      - kind: interpreted_string_literal
+      - kind: raw_string_literal
+      - kind: int_literal

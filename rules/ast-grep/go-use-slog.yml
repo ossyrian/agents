@@ -1,0 +1,19 @@
+id: go-use-slog
+language: go
+severity: warning
+message: >-
+  Log with log/slog and attributes, not the log package's Print functions,
+  so logs stay structured.
+rule:
+  any:
+    - pattern:
+        context: var _ = log.Print($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = log.Printf($$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = log.Println($$$)
+        selector: call_expression
+ignores:
+  - "**/*_test.go"

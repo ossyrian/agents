@@ -1,0 +1,35 @@
+id: go-doc-exported
+language: go
+severity: warning
+message: >-
+  Give every exported name a doc comment that starts with the name and says
+  what the signature cannot.
+rule:
+  all:
+    - any:
+        - kind: function_declaration
+          has:
+            field: name
+            regex: ^[A-Z]
+        - kind: method_declaration
+          has:
+            field: name
+            regex: ^[A-Z]
+        - kind: type_declaration
+          has:
+            kind: type_spec
+            has:
+              field: name
+              regex: ^[A-Z]
+    - not:
+        follows:
+          kind: comment
+    - not:
+        inside:
+          stopBy: end
+          kind: source_file
+          has:
+            kind: comment
+            regex: ^// Code generated .* DO NOT EDIT\.$
+ignores:
+  - "**/*_test.go"

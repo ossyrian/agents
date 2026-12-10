@@ -1,0 +1,24 @@
+id: go-no-else-after-return
+language: go
+severity: warning
+message: >-
+  The if branch ends in return, break or continue, so the else is only
+  nesting. Drop the else and put its body after the if.
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: alternative
+        kind: block
+    - has:
+        field: consequence
+        has:
+          kind: statement_list
+          has:
+            any:
+              - kind: return_statement
+              - kind: break_statement
+              - kind: continue_statement
+            nthChild:
+              position: 1
+              reverse: true

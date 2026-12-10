@@ -1,4 +1,4 @@
-id: no-generic-module-names
+id: python-no-generic-module-names
 language: python
 severity: warning
 message: This module name says nothing about its responsibility. Name the module for what its code does, and put the code beside the code it serves.

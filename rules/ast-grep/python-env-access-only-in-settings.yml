@@ -1,4 +1,4 @@
-id: env-access-only-in-settings
+id: python-env-access-only-in-settings
 language: python
 severity: warning
 message: Read environment variables only in a settings or config module, once, at startup. Pass the settings in everywhere else.

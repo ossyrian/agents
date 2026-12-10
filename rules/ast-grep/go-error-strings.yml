@@ -1,0 +1,19 @@
+id: go-error-strings
+language: go
+severity: warning
+message: >-
+  Error strings start lowercase, acronyms too, and end without
+  punctuation, because callers wrap them: fmt.Errorf("load: %w", err).
+rule:
+  any:
+    - pattern:
+        context: var _ = errors.New($S)
+        selector: call_expression
+    - pattern:
+        context: var _ = fmt.Errorf($S, $$$)
+        selector: call_expression
+constraints:
+  S:
+    regex: ^["`]([A-Z]|.*[.!?:\n]["`]$)
+ignores:
+  - "**/*_test.go"

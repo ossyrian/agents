@@ -1,0 +1,13 @@
+id: go-no-discarded-cancel
+language: go
+severity: warning
+message: >-
+  Discarding the cancel function leaks the context's timer and keeps it
+  attached to its parent. Keep cancel and defer cancel().
+rule:
+  any:
+    - pattern: $C, _ := context.$F($$$)
+    - pattern: $C, _ = context.$F($$$)
+constraints:
+  F:
+    regex: ^With(Cancel|Timeout|Deadline)(Cause)?$

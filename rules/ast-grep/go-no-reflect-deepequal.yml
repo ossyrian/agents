@@ -1,0 +1,12 @@
+id: go-no-reflect-deepequal
+language: go
+severity: warning
+message: >-
+  reflect.DeepEqual is slow and compares unexported internals. Use
+  slices.Equal, maps.Equal, bytes.Equal, or a typed comparison.
+rule:
+  pattern:
+    context: var _ = reflect.DeepEqual($$$)
+    selector: call_expression
+ignores:
+  - "**/*_test.go"

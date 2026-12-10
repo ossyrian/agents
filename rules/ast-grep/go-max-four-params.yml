@@ -1,0 +1,20 @@
+id: go-max-four-params
+language: go
+severity: warning
+message: >-
+  This function takes five or more parameters. Group the related ones in a
+  struct, or use functional options.
+rule:
+  kind: parameter_list
+  any:
+    - inside:
+        kind: function_declaration
+        field: parameters
+    - inside:
+        kind: method_declaration
+        field: parameters
+  has:
+    any:
+      - kind: parameter_declaration
+      - kind: variadic_parameter_declaration
+    nthChild: 5

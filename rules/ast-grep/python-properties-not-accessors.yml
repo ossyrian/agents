@@ -1,4 +1,4 @@
-id: properties-not-accessors
+id: python-properties-not-accessors
 language: python
 severity: warning
 message: Use a @property, and a @<name>.setter if the value can change, instead of a get_ or set_ method that only reads or writes an attribute.

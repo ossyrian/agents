@@ -1,0 +1,26 @@
+id: go-assert-new-in-subtest
+language: go
+severity: warning
+message: >-
+  This assertion is bound to the parent test's t, so a subtest failure is
+  reported against the parent and the subtest still shows PASS. Call
+  assert.New(t) inside the t.Run function.
+rule:
+  pattern: $A := $P.New($T)
+  precedes:
+    stopBy: end
+    has:
+      stopBy: end
+      kind: func_literal
+      inside:
+        kind: argument_list
+        inside:
+          kind: call_expression
+          regex: \.Run\(
+      has:
+        stopBy: end
+        kind: identifier
+        pattern: $A
+constraints:
+  P:
+    regex: ^(assert|require)$

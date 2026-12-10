@@ -1,0 +1,19 @@
+id: go-no-shell-exec
+language: go
+severity: warning
+message: >-
+  Running a command through a shell lets input with ; | or ` run other
+  commands. Pass the program and each argument to exec.Command separately.
+rule:
+  any:
+    - pattern:
+        context: var _ = exec.Command($SH, $FLAG, $$$)
+        selector: call_expression
+    - pattern:
+        context: var _ = exec.CommandContext($CTX, $SH, $FLAG, $$$)
+        selector: call_expression
+constraints:
+  SH:
+    regex: ^"(/bin/|/usr/bin/)?(sh|bash|zsh|dash)"$
+  FLAG:
+    regex: ^"-c"$

@@ -1,0 +1,28 @@
+id: go-comma-ok-assertions
+language: go
+severity: warning
+message: >-
+  A bare type assertion panics when the type does not match. Write
+  v, ok := x.(T) and handle !ok, or use a type switch.
+rule:
+  kind: type_assertion_expression
+  not:
+    inside:
+      kind: expression_list
+      inside:
+        any:
+          - kind: short_var_declaration
+            has:
+              field: left
+              has:
+                kind: identifier
+                nthChild: 2
+          - kind: assignment_statement
+            has:
+              field: left
+              has:
+                nthChild: 2
+          - kind: var_spec
+            has:
+              kind: identifier
+              nthChild: 2

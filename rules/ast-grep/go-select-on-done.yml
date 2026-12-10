@@ -1,0 +1,20 @@
+id: go-select-on-done
+language: go
+severity: warning
+message: >-
+  This select can block forever after the caller gives up. Add a
+  case <-ctx.Done(): that returns, or a default case if it must not block.
+rule:
+  kind: select_statement
+  not:
+    any:
+      - has:
+          kind: default_case
+      - has:
+          stopBy: end
+          any:
+            - pattern:
+                context: var _ = $X.Done()
+                selector: call_expression
+            - kind: identifier
+              regex: (?i)^(done|stop|quit|shutdown|closing)

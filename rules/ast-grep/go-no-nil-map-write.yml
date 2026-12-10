@@ -1,0 +1,30 @@
+id: go-no-nil-map-write
+language: go
+severity: warning
+message: >-
+  This map is nil, and writing to a nil map panics. Initialize it with
+  make(map[K]V) or a map literal.
+rule:
+  pattern: var $M map[$K]$V
+  inside:
+    stopBy: end
+    any:
+      - kind: function_declaration
+      - kind: method_declaration
+      - kind: func_literal
+  all:
+    - precedes:
+        stopBy: end
+        any:
+          - pattern: $M[$I] = $X
+          - has:
+              stopBy: end
+              pattern: $M[$I] = $X
+    - not:
+        precedes:
+          stopBy: end
+          any:
+            - pattern: $M = $Y
+            - has:
+                stopBy: end
+                pattern: $M = $Y

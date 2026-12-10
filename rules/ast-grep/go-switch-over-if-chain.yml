@@ -1,0 +1,22 @@
+id: go-switch-over-if-chain
+language: go
+severity: warning
+message: >-
+  This if/else chain compares one value again and again. Write a switch on
+  the value.
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        pattern: $X == $A
+    - has:
+        field: alternative
+        kind: if_statement
+        has:
+          field: condition
+          pattern: $X == $B
+    - not:
+        inside:
+          kind: if_statement
+          field: alternative

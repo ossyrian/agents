@@ -1,0 +1,13 @@
+id: go-context-first
+language: go
+severity: warning
+message: >-
+  ctx context.Context goes first in the parameter list, so context-aware
+  functions are easy to recognize. Move it to the front.
+rule:
+  kind: parameter_declaration
+  has:
+    field: type
+    regex: ^context\.Context$
+  not:
+    nthChild: 1

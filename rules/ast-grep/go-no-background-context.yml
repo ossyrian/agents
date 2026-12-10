@@ -1,0 +1,21 @@
+id: go-no-background-context
+language: go
+severity: warning
+message: >-
+  context.Background() mid-call detaches this work from the caller's
+  deadline and cancellation. Take ctx context.Context as the first
+  parameter and pass it down. Use context.WithoutCancel(ctx) for work that
+  must outlive the request.
+rule:
+  pattern:
+    context: var _ = context.Background()
+    selector: call_expression
+  not:
+    inside:
+      stopBy: end
+      kind: function_declaration
+      has:
+        field: name
+        regex: ^(main|init|TestMain)$
+ignores:
+  - "**/*_test.go"

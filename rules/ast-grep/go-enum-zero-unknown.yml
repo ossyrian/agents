@@ -1,0 +1,20 @@
+id: go-enum-zero-unknown
+language: go
+severity: warning
+message: >-
+  The zero value of an enum is its first constant, so an unset value looks
+  like a real state. Put an Unknown constant first, at iota.
+rule:
+  kind: const_spec
+  all:
+    - has:
+        field: value
+        regex: ^iota$
+    - has:
+        field: type
+        regex: .
+    - has:
+        field: name
+        kind: identifier
+        not:
+          regex: (?i)(unknown|invalid|unset|none|unspecified|undefined|zero)$

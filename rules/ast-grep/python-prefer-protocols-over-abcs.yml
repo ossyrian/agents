@@ -1,4 +1,4 @@
-id: prefer-protocols-over-abcs
+id: python-prefer-protocols-over-abcs
 language: python
 severity: warning
 message: >-

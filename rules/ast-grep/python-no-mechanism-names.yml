@@ -1,0 +1,31 @@
+id: python-no-mechanism-names
+language: python
+severity: warning
+message: >-
+  This name says how the code runs, not what it does. Name the domain action,
+  such as assign_queue_item instead of handle. Name a class for what it is,
+  such as ConversationStore or TokenProvider instead of a Manager, Wrapper or
+  Handler. A method or class that a framework base class needs keeps its name.
+rule:
+  any:
+    - kind: function_definition
+      has:
+        field: name
+        regex: ^(handle|dispatch|process|manage|do|do_[a-z0-9_]+)$
+      not:
+        inside:
+          stopBy: end
+          kind: class_definition
+          has:
+            field: superclasses
+            kind: argument_list
+    - kind: class_definition
+      has:
+        field: name
+        regex: (Manager|Wrapper|Handler)$
+        not:
+          regex: (ContextManager$|^_?Test)
+      not:
+        has:
+          field: superclasses
+          kind: argument_list

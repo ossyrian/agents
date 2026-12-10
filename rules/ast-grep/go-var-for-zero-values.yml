@@ -1,0 +1,14 @@
+id: go-var-for-zero-values
+language: go
+severity: warning
+message: >-
+  Use var for a zero value, so the declaration says it starts empty:
+  var count int, not count := 0.
+rule:
+  any:
+    - pattern: $X := 0
+    - pattern: $X := ""
+    - pattern: $X := false
+  not:
+    inside:
+      kind: for_clause

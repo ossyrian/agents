@@ -1,0 +1,26 @@
+id: go-wg-add-before-go
+language: go
+severity: warning
+message: >-
+  Calling Add inside the goroutine races with Wait, which can return early.
+  Call wg.Add(1) before the go statement, or use wg.Go(func() { ... }).
+rule:
+  pattern:
+    context: var _ = $W.Add($$$)
+    selector: call_expression
+  inside:
+    stopBy: end
+    kind: go_statement
+  not:
+    inside:
+      kind: expression_statement
+      precedes:
+        stopBy: end
+        any:
+          - kind: go_statement
+          - has:
+              stopBy: end
+              kind: go_statement
+constraints:
+  W:
+    regex: (?i)(^wg$|waitgroup|wg$)

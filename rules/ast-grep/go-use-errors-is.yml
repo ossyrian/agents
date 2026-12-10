@@ -1,0 +1,27 @@
+id: go-use-errors-is
+language: go
+severity: warning
+message: >-
+  A wrapped error never equals the sentinel and never asserts to its type.
+  Use errors.Is(err, ErrX) for a sentinel and errors.As(err, &target) for a
+  type.
+rule:
+  any:
+    - pattern: $E == $S
+    - pattern: $E != $S
+    - pattern:
+        context: var _ = $E.(*$T)
+        selector: type_assertion_expression
+      has:
+        field: operand
+        regex: ^err$
+  not:
+    inside:
+      stopBy: end
+      kind: method_declaration
+      has:
+        field: name
+        regex: ^(Is|As|Unwrap)$
+constraints:
+  S:
+    regex: (^|\.)(Err[A-Z]\w*|EOF)$

@@ -1,4 +1,4 @@
-id: no-environment-name-branching
+id: python-no-environment-name-branching
 language: python
 severity: warning
 message: Do not branch on the name of the environment. Add a setting for the behavior that differs, and branch on that setting.

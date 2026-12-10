@@ -1,0 +1,15 @@
+id: go-short-receivers
+language: go
+severity: warning
+message: >-
+  A receiver name is one or two letters from the type, the same on every
+  method: func (s *Server). Never self or this.
+rule:
+  kind: method_declaration
+  has:
+    field: receiver
+    has:
+      kind: parameter_declaration
+      has:
+        field: name
+        regex: ^[A-Za-z_]\w{2,}$

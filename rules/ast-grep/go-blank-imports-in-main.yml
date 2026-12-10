@@ -1,0 +1,25 @@
+id: go-blank-imports-in-main
+language: go
+severity: warning
+message: >-
+  A blank import runs a package's side effects. Put it in package main or a
+  test, so the side effect is visible at the application root.
+rule:
+  kind: import_spec
+  has:
+    field: name
+    kind: blank_identifier
+  all:
+    - not:
+        has:
+          field: path
+          regex: ^"embed"$
+    - not:
+        inside:
+          stopBy: end
+          kind: source_file
+          has:
+            kind: package_clause
+            regex: ^package main$
+ignores:
+  - "**/*_test.go"

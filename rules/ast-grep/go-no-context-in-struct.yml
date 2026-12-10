@@ -1,0 +1,12 @@
+id: go-no-context-in-struct
+language: go
+severity: warning
+message: >-
+  A struct outlives the request whose context it holds, so later calls use a
+  cancelled or foreign context. Pass ctx as the first parameter of each
+  method instead.
+rule:
+  kind: field_declaration
+  has:
+    field: type
+    regex: ^context\.Context$

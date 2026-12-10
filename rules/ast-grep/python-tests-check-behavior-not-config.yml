@@ -1,4 +1,4 @@
-id: tests-check-behavior-not-config
+id: python-tests-check-behavior-not-config
 language: python
 severity: warning
 message: >-

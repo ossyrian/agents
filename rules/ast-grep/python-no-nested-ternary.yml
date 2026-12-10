@@ -1,0 +1,14 @@
+id: python-no-nested-ternary
+language: python
+severity: warning
+message: >-
+  A ternary inside a ternary is hard to read. Write a small function that
+  returns each case.
+rule:
+  kind: conditional_expression
+  has:
+    any:
+      - kind: conditional_expression
+      - kind: parenthesized_expression
+        has:
+          kind: conditional_expression

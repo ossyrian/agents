@@ -1,4 +1,4 @@
-id: tests-use-fakes
+id: python-tests-use-fakes
 language: python
 severity: warning
 message: Test behavior through a fake or a local backend. Do not mock, and do not assert on internal calls.

@@ -1,0 +1,39 @@
+id: go-sentinel-error-names
+language: go
+severity: warning
+message: >-
+  Name a sentinel error variable ErrX (errX if unexported), and an error
+  type XError, so readers spot errors by name.
+rule:
+  any:
+    - kind: var_spec
+      inside:
+        kind: var_declaration
+        inside:
+          kind: source_file
+      has:
+        field: value
+        has:
+          any:
+            - pattern:
+                context: var _ = errors.New($$$)
+                selector: call_expression
+            - pattern:
+                context: var _ = fmt.Errorf($$$)
+                selector: call_expression
+      not:
+        has:
+          field: name
+          regex: ^(Err|err)[A-Z0-9]
+    - kind: method_declaration
+      all:
+        - has:
+            field: name
+            regex: ^Error$
+        - has:
+            field: result
+            regex: ^string$
+        - not:
+            has:
+              field: receiver
+              regex: Error\)$

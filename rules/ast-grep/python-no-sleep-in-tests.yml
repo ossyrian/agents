@@ -1,4 +1,4 @@
-id: no-sleep-in-tests
+id: python-no-sleep-in-tests
 language: python
 severity: warning
 message: Do not sleep in a test. Wait on an event or a condition, or inject a clock.

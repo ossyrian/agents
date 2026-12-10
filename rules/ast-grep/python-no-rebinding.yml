@@ -1,0 +1,56 @@
+id: python-no-rebinding
+language: python
+severity: warning
+message: >-
+  This assigns a name that already holds a value. Give each value its own name.
+  When a value has several cases, write a small function that returns each
+  case. Reassignment inside a loop is fine when it accumulates, such as a
+  running total or a found flag.
+utils:
+  earlier-binding:
+    kind: expression_statement
+    has:
+      pattern: $N = $_
+  function-or-class:
+    any:
+      - kind: function_definition
+      - kind: class_definition
+rule:
+  pattern: $N = $V
+  all:
+    - has:
+        field: left
+        kind: identifier
+    - not:
+        inside:
+          stopBy:
+            matches: function-or-class
+          any:
+            - kind: for_statement
+            - kind: while_statement
+    - any:
+        - inside:
+            stopBy: end
+            kind: function_definition
+            has:
+              field: parameters
+              has:
+                stopBy: end
+                kind: identifier
+                pattern: $N
+        - inside:
+            kind: expression_statement
+            follows:
+              stopBy: end
+              matches: earlier-binding
+        - inside:
+            stopBy:
+              matches: function-or-class
+            any:
+              - kind: if_statement
+              - kind: try_statement
+              - kind: with_statement
+              - kind: match_statement
+            follows:
+              stopBy: end
+              matches: earlier-binding
