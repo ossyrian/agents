@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Symlink each skill (any directory containing SKILL.md) in this repo into a
+# flat target directory, one link per skill.
+#
+# Usage: sync-skills [--dry-run] [TARGET_DIR]
+#   TARGET_DIR defaults to ~/.pi/agent/skills
+#
+# - Creates or updates links for every skill found under SOURCE_DIR.
+# - Replaces existing symlinks with the same name, even if they point elsewhere.
+# - Never touches real files or directories; those are reported and skipped.
+# - Removes symlinks in TARGET_DIR that point into SOURCE_DIR but no longer
+#   match a current skill (renamed, deleted, or old category-level links).
+
+set -euo pipefail
+
+if ((BASH_VERSINFO[0] < 4)); then
+	echo "sync-skills needs bash 4+ (found $BASH_VERSION); try: brew install bash" >&2
+	exit 1
+fi
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source_dir="${SKILLS_SOURCE:-$script_dir}"
+
+dry_run=false
+target_dir=""
+for arg in "$@"; do
+	case "$arg" in
+	-n | --dry-run) dry_run=true ;;
+	-h | --help)
+		sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+		exit 0
+		;;
+	-*)
+		echo "unknown option: $arg" >&2
+		exit 2
+		;;
+	*) target_dir="$arg" ;;
+	esac
+done
+target_dir="${target_dir:-$HOME/.pi/agent/skills}"
+
+run() {
+	if $dry_run; then
+		echo "  (dry run) $*"
+	else
+		"$@"
+	fi
+}
+
+if [[ ! -d "$source_dir" ]]; then
+	echo "source directory not found: $source_dir" >&2
+	exit 1
+fi
+run mkdir -p "$target_dir"
+
+# Collect skills as name -> absolute path, and fail on duplicate names since
+# a flat layout cannot hold two skills with the same name.
+declare -A skills=()
+while IFS= read -r -d '' skill_md; do
+	skill_path="$(cd "$(dirname "$skill_md")" && pwd)"
+	name="$(basename "$skill_path")"
+	if [[ -n "${skills[$name]:-}" ]]; then
+		echo "duplicate skill name '$name':" >&2
+		echo "  ${skills[$name]}" >&2
+		echo "  $skill_path" >&2
+		exit 1
+	fi
+	skills[$name]="$skill_path"
+done < <(find "$source_dir" -name .git -prune -o -type f -name SKILL.md -print0)
+
+if [[ ${#skills[@]} -eq 0 ]]; then
+	echo "no skills found in $source_dir" >&2
+	exit 1
+fi
+
+# Link each skill.
+for name in $(printf '%s\n' "${!skills[@]}" | sort); do
+	src="${skills[$name]}"
+	link="$target_dir/$name"
+	if [[ -L "$link" ]]; then
+		current="$(readlink "$link")"
+		if [[ "$current" == "$src" ]]; then
+			echo "ok      $name"
+			continue
+		fi
+		echo "update  $name ($current -> $src)"
+		run ln -sfn "$src" "$link"
+	elif [[ -e "$link" ]]; then
+		echo "skip    $name (not a symlink, left alone)" >&2
+	else
+		echo "link    $name -> $src"
+		run ln -s "$src" "$link"
+	fi
+done
+
+# Remove stale links that point into the source repo but aren't current skills.
+for link in "$target_dir"/* "$target_dir"/.[!.]*; do
+	[[ -L "$link" ]] || continue
+	dest="$(readlink "$link")"
+	[[ "$dest" == "$source_dir" || "$dest" == "$source_dir"/* ]] || continue
+	name="$(basename "$link")"
+	if [[ "${skills[$name]:-}" != "$dest" ]]; then
+		echo "remove  $name (stale -> $dest)"
+		run rm "$link"
+	fi
+done
