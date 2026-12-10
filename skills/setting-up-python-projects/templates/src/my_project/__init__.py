@@ -1,6 +1,9 @@
+import sys
+
+
 def greet(name: str) -> str:
     return f"Hello, {name}!"
 
 
 def main() -> None:
-    print(greet("world"))
+    sys.stdout.write(f"{greet('world')}\n")

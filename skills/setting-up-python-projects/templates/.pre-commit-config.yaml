@@ -1,0 +1,30 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        language: system
+        entry: uv run ruff format
+        pass_filenames: false
+        files: ^(.*\.pyi?|pyproject\.toml|uv\.lock|sgconfig\.yml|\.ast-grep/.*)$
+
+      - id: ruff-check
+        name: ruff check
+        language: system
+        entry: uv run ruff check --fix
+        pass_filenames: false
+        files: ^(.*\.pyi?|pyproject\.toml|uv\.lock|sgconfig\.yml|\.ast-grep/.*)$
+
+      - id: ty
+        name: ty check
+        language: system
+        entry: uv run ty check
+        pass_filenames: false
+        files: ^(.*\.pyi?|pyproject\.toml|uv\.lock|sgconfig\.yml|\.ast-grep/.*)$
+
+      - id: ast-grep
+        name: ast-grep scan
+        language: system
+        entry: uv run ast-grep scan
+        pass_filenames: false
+        files: ^(.*\.pyi?|pyproject\.toml|uv\.lock|sgconfig\.yml|\.ast-grep/.*)$

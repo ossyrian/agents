@@ -10,23 +10,64 @@ dependencies = []
 my-project = "my_project:main"
 
 [build-system]
-requires = ["uv_build>=0.10.11,<0.11.0"]
+requires = ["uv_build"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["black", "isort", "pytest", "ruff", "ty"]
+dev = ["ast-grep-cli", "pre-commit", "pytest", "ruff", "ty"]
 
-[tool.black]
-# Default config.
-
-[tool.isort]
-# The one setting that stops isort from rewriting black's output.
-profile = "black"
+[tool.ruff]
+src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "B", "UP"]
-# Black wraps long lines, and isort sorts imports.
-ignore = ["E501"]
+select = ["ALL"]
+preview = true
+explicit-preview-rules = true
+extend-select = [
+    "DOC102",  # documented parameter not in the signature
+    "DOC202",  # Returns section on a function that returns nothing
+    "DOC403",  # Yields section on a function that does not yield
+    "DOC502",  # documented exception that the function does not raise
+]
+ignore = [
+    "COM812",  # conflicts with the formatter
+    "E501",    # line length is the formatter's job
+    "CPY001",  # copyright header on every file
+    "D1",      # docstrings only where they say something the code cannot
+    "PLR0913", # PLR0917 limits positional arguments; keyword-only ones are free
+    "TC001",   # pydantic and dataclasses need their annotations at runtime
+    "TC002",
+    "TC003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",    # pytest uses assert
+    "PLR2004", # literal values are fine in tests
+    "INP001",  # tests need not be a package
+    "S105",    # fake credentials are fine in tests
+    "S106",
+    "FBT001",  # pytest passes test arguments by name
+    "PLR0917",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.analysis]
+respect-type-ignore-comments = false
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.terminal]
+error-on-warning = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
