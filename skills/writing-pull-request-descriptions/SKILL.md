@@ -66,8 +66,9 @@ visible line as a person who has never seen this task, and check these points:
 
 1. **Name things in full.** Not "the new helper", "the fix" or "as discussed". Say which
    helper, which fix.
-2. **Define terms on first use,** or link to where they are defined. Do not use a name
-   that you or the user made up during the session, unless the PR explains it.
+2. **Explain terms in the sentence that first uses them.** Do not add a glossary. Do not
+   use a name that you or the user made up during the session, unless the PR explains
+   it.
 3. **State the problem before the solution.** Say what was wrong or missing, in terms
    the reader can check.
 4. **Do not refer to the conversation.** Not "as you asked", "now" or "finally". Do not

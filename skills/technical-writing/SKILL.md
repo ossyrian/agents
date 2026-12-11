@@ -14,7 +14,8 @@ Write so a tired engineer understands on the first read.
 - Write the real symbol, file, flag, or command name, not a synonym or a description of
   it.
 - Don't invent jargon. Use the words a developer would say out loud. Say what a named
-  pattern means the first time.
+  pattern means in the sentence that first uses it. Never move definitions into a
+  glossary. The reader must not need a lookup to follow the text.
 
 ## Vary the rhythm
 

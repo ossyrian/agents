@@ -50,3 +50,6 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
     abbreviations.
 31. No "X, so Y" unless X causes Y and the reader needs that link. Otherwise write two
     sentences, or cut the half that adds nothing.
+32. No glossary, terms section, or "read this when a term is unfamiliar" note. A
+    glossary does not fix jargon. Replace the term with plain words, or explain it in
+    the sentence that first uses it, so the text reads in one pass without a lookup.

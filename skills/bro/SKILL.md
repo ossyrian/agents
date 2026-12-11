@@ -5,4 +5,5 @@ disable-model-invocation: true
 ---
 
 Restate your last message. Stop using jargon and speak coherently. State it more simply
-and concisely, like one human talking to another.
+and concisely, like one human talking to another. Rewrite the sentences themselves. Do
+not add a glossary or a list of terms.
