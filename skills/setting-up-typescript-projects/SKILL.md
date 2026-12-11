@@ -1,6 +1,6 @@
 ---
 name: setting-up-typescript-projects
-description: Adds TypeScript to a new Node project with a tsconfig that extends the @tsconfig/node base for the Node version in use, type checking with tsc, and native type stripping (or tsx on Node older than 24). Use when you create a new TypeScript project. Run it after setting-up-node-projects.
+description: Adds TypeScript to a new Node project with a tsconfig that extends the @tsconfig/node base for the Node version in use, type checking with tsc, and tsx to run the source. Use when you create a new TypeScript project. Run it after setting-up-node-projects.
 ---
 
 # Setting Up TypeScript Projects
@@ -16,8 +16,8 @@ Prettier and vitest.
 | Base config    | `@tsconfig/node<major>`, where `<major>` is the Node major version in `.nvmrc` |
 | Type checking  | `tsc` with `noEmit`, from TypeScript 7                                         |
 | Lint           | `oxlint --type-aware`, which runs the type-aware rules with `oxlint-tsgolint`  |
-| Running source | Node's native type stripping. On Node older than 24, use `tsx`                 |
-| Build          | None. Node runs the source                                                     |
+| Running source | `tsx`. Node's own type stripping cannot run parameter properties               |
+| Build          | None. `tsx` runs the source                                                    |
 
 ## Steps
 
@@ -29,55 +29,62 @@ Prettier and vitest.
 4. **Install the tools,** matched to the Node version:
 
    ```bash
-   pnpm add -D typescript oxlint-tsgolint "@types/node@<major>" "@tsconfig/node<major>"
+   pnpm add -D --allow-build=esbuild typescript tsx oxlint-tsgolint \
+     "@types/node@<major>" "@tsconfig/node<major>"
    ```
+
+   `tsx` compiles with esbuild, whose install script pnpm blocks unless you allow it.
+   pnpm records the approval in `pnpm-workspace.yaml`. Commit that file.
 
    Then edit `tsconfig.json` so that `extends` is `@tsconfig/node<major>/tsconfig.json`.
 5. **Set the scripts:**
 
    ```bash
-   pnpm pkg set scripts.start="node src/index.ts" scripts.typecheck="tsc" \
+   pnpm pkg set scripts.start="tsx src/index.ts" scripts.typecheck="tsc" \
      scripts.lint="oxlint --type-aware" \
      scripts.check="prettier --check . && oxlint --type-aware && tsc"
    ```
 
-6. **On Node older than 24, use `tsx`.** Native type stripping is not available there.
-   - Run `pnpm add -D tsx`.
-   - Set `scripts.start` to `tsx src/index.ts`.
-   - In `test/smoke.test.ts`, start the child process with
-     `["--import", "tsx", entrypoint]` instead of `[entrypoint]`.
-7. **Run everything.** `pnpm run check`, `pnpm test` and `pnpm start` must all pass
+6. **Run everything.** `pnpm run check`, `pnpm test` and `pnpm start` must all pass
    before you report done. Quote their output.
 
 ## What the tsconfig options do
 
-| Option                       | Reason                                                                              |
-| ---------------------------- | ----------------------------------------------------------------------------------- |
-| `noEmit`                     | `tsc` only checks types. Node runs the source, so there is no build                 |
-| `allowImportingTsExtensions` | Imports name the real `.ts` file, as type stripping requires                        |
-| `erasableSyntaxOnly`         | Rejects `enum`, `namespace` and parameter properties, which stripping cannot remove |
-| `verbatimModuleSyntax`       | Type-only imports must use `import type`, so stripping is safe                      |
+| Option                               | Reason                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
+| `noEmit`                             | `tsc` only checks types. `tsx` runs the source, so there is no build           |
+| `noUncheckedIndexedAccess`           | An index or key lookup can be `undefined`, as `writing-typescript` requires    |
+| `noPropertyAccessFromIndexSignature` | A dynamic key needs bracket access, so it stands out                           |
+| `allowImportingTsExtensions`         | Imports name the real `.ts` file                                               |
+| `verbatimModuleSyntax`               | Type-only imports must use `import type`, so `tsx` can compile each file alone |
 
-Do not set `strict`. TypeScript 6 and later enable it by default. Use TypeScript 7: it is
-the version the editor's `tsc --lsp` server needs, and 5.9 cannot read
-`@tsconfig/node26`. TypeScript 7 has no JavaScript API, so a tool that imports
-`typescript`, such as typescript-eslint, needs the `@typescript/typescript6` alias that
-the TypeScript 7 release notes describe.
+Do not set `erasableSyntaxOnly`. It rejects the constructor parameter properties that
+`writing-typescript` uses for injected dependencies, such as
+`constructor(private readonly db: Database)`. Node's own type stripping cannot run them,
+so the project runs its source with `tsx`. `writing-typescript` checks the other syntax
+that `erasableSyntaxOnly` rejects: `typescript-no-enums` reports `enum`.
+
+Do not set `strict`. TypeScript 6 and later enable it by default. The two `no...`
+options are the extra checks in `writing-typescript`'s `references/compiler-config.md`.
+Use TypeScript 7: it is the version the editor's `tsc --lsp` server needs, and 5.9
+cannot read `@tsconfig/node26`. TypeScript 7 has no JavaScript API, so a tool that
+imports `typescript`, such as typescript-eslint, needs the `@typescript/typescript6`
+alias that the TypeScript 7 release notes describe.
 
 ## Templates
 
-| File                 | Purpose                                                 |
-| -------------------- | ------------------------------------------------------- |
-| `tsconfig.json`      | Extends the Node base and sets the four options above   |
-| `src/index.ts`       | An entrypoint that exports `greet` and prints when run  |
-| `test/smoke.test.ts` | The default tests, the same as the Node skill describes |
+| File                 | Purpose                                                  |
+| -------------------- | -------------------------------------------------------- |
+| `tsconfig.json`      | Extends the Node base and sets the five options above    |
+| `src/index.ts`       | An entrypoint that exports `greet` and prints when run   |
+| `test/smoke.test.ts` | The default tests, which start the entrypoint with `tsx` |
 
 ## Self-check
 
 - [ ] `tsconfig.json` extends the `@tsconfig/node` package for the major version in
       `.nvmrc`.
 - [ ] `pnpm run check` runs Prettier, oxlint and `tsc`, and a type error makes it fail.
-- [ ] On Node older than 24, `tsx` is installed and used in `start` and in the smoke
-      test.
+- [ ] `tsx` runs the source in `start` and in the smoke test, and `tsconfig.json` does
+      not set `erasableSyntaxOnly`.
 - [ ] `pnpm run check`, `pnpm test` and `pnpm start` all pass, and I ran them after my
       last edit.

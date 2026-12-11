@@ -7,9 +7,13 @@ const entrypoint = fileURLToPath(new URL("../src/index.ts", import.meta.url));
 
 describe("entrypoint", () => {
   it("runs, exits 0, and prints the greeting", () => {
-    const output = execFileSync(process.execPath, [entrypoint], {
-      encoding: "utf8",
-    });
+    const output = execFileSync(
+      process.execPath,
+      ["--import", "tsx", entrypoint],
+      {
+        encoding: "utf8",
+      },
+    );
     expect(output).toBe("Hello, world!\n");
   });
 });
