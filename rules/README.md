@@ -20,10 +20,9 @@ A rule here describes how I write code in general. Put a rule that fits one repo
 repo's own config.
 
 Check each rule once. For TypeScript, look for the rule in oxlint first, with
-`oxlint --rules`. An oxlint rule can use types, and a repo can turn it off by name.
-Write an ast-grep rule only when oxlint has no rule, or when its rule cannot state the
-exception you want. Then turn the oxlint rule off, and name the ast-grep rule as the
-reason.
+`oxlint --rules`. An oxlint rule can use types. A repo can turn it off by name. Write an
+ast-grep rule only when oxlint has no rule, or when its rule cannot state the exception
+you want. Then turn the oxlint rule off, and name the ast-grep rule as the reason.
 
 - **ast-grep.** Each `.yml` file in `ast-grep/` is one rule. Start the file name with
   its language. Start each `files` and `ignores` glob with `**/`, because the editor
@@ -38,11 +37,11 @@ reason.
   resolves a relative glob against this directory, not against the repo.
 - **ty.** Edit `ty/ty.toml`.
 - **oxlint.** Edit `oxlint/oxlintrc.json`. Give each rule you turn off a reason. Turn on
-  a rule from the `restriction` category by name, not the whole category: its rules ban
-  language features and contradict each other. For an exception by path, add an
-  `overrides` entry. To skip files, such as generated code, add them to
-  `ignorePatterns`. oxlint reads those only next to this file, so `tau-rules` turns
-  every rule off for them. Start each glob with `**/`.
+  `restriction` rules one at a time. That category bans language features, and some of
+  its rules contradict each other. For an exception by path, add an `overrides` entry.
+  To skip files, such as generated code, add them to `ignorePatterns`. oxlint applies
+  `ignorePatterns` only to files in this directory. In other repos, `tau-rules` turns
+  every rule off for those files. Start each glob with `**/`.
 
 Test a rule against code that breaks it and against code that does not:
 

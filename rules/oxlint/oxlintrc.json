@@ -1,9 +1,10 @@
-// The base of the personal oxlint config. tau-rules extends it with the
-// project's own settings, so a rule that the project turns off stays off.
-// The restriction category is left out: it bans language features one rule at
-// a time, so its rules are turned on by name below.
-// Each rule is checked once. Where an ast-grep rule in ../ast-grep states the
-// writing-typescript rule more exactly, the oxlint rule is off.
+// tau-rules puts each project's own settings on top of this config. A rule
+// that the project turns off stays off.
+// The restriction category stays off, because it bans language features. The
+// rules below turn on single restriction rules.
+// An oxlint rule and an ast-grep rule in ../ast-grep never check the same
+// thing. Where the ast-grep rule states the writing-typescript rule more
+// exactly, the oxlint rule is off.
 {
   "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
   "categories": {
@@ -14,9 +15,9 @@
     "style": "warn"
   },
   "options": { "typeAware": true },
-  // Generated code, as the ast-grep rules skip it. tau-rules turns every rule
-  // off for these files, because oxlint resolves ignorePatterns only in this
-  // file's directory.
+  // Generated code. The ast-grep rules skip the same files. oxlint applies
+  // ignorePatterns only to files in this directory. In other repos, tau-rules
+  // turns every rule off for these files.
   "ignorePatterns": [
     "**/*.d.ts",
     "**/generated/**",
@@ -26,32 +27,32 @@
     "**/*.gen.{ts,tsx}"
   ],
   "rules": {
-    // The writing-typescript skill names these.
+    // writing-typescript names these rules.
     "typescript/no-explicit-any": "warn",
     "typescript/no-non-null-assertion": "warn",
     "typescript/explicit-module-boundary-types": "warn",
     "import/no-default-export": "warn",
-    "eslint/no-empty": ["warn", { "allowEmptyCatch": true }], // typescript-no-swallowed-errors checks catch
+    "eslint/no-empty": ["warn", { "allowEmptyCatch": true }], // typescript-no-swallowed-errors checks empty catch blocks
     "typescript/prefer-readonly-parameter-types": [
       "warn",
       {
-        "allow": [{ "from": "lib", "name": ["ReadonlyMap", "ReadonlySet"] }], // their methods make them look mutable
-        "ignoreInferredTypes": true // a callback parameter whose type the caller decides
+        "allow": [{ "from": "lib", "name": ["ReadonlyMap", "ReadonlySet"] }], // the rule counts them as mutable because they have methods
+        "ignoreInferredTypes": true // such as the parameter of an it.each callback
       }
     ],
 
-    // An ast-grep rule checks this as writing-typescript states it.
-    "eslint/func-style": "off", // typescript-function-declarations: top level only, typed const allowed
-    "typescript/consistent-type-definitions": "off", // typescript-type-over-interface: interface for class contracts
-    "eslint/max-params": "off", // typescript-params-object: three parameters, or an optional one
-    "eslint/no-param-reassign": "off", // typescript-no-rebinding: allows accumulating in a loop
-    "node/no-process-env": "off", // typescript-env-only-in-config: also import.meta.env, Deno.env and Bun.env
+    // An ast-grep rule checks these as writing-typescript states them.
+    "eslint/func-style": "off", // typescript-function-declarations checks only the top level, and allows a typed const
+    "typescript/consistent-type-definitions": "off", // typescript-type-over-interface allows an interface that a class implements
+    "eslint/max-params": "off", // typescript-params-object also flags one optional parameter
+    "eslint/no-param-reassign": "off", // typescript-no-rebinding allows a loop to accumulate
+    "node/no-process-env": "off", // typescript-env-only-in-config also checks import.meta.env, Deno.env and Bun.env
     "eslint/no-inline-comments": "off", // typescript-no-code-comments
-    "typescript/ban-ts-comment": "off", // typescript-no-suppressions: every kind of suppression
-    "unicorn/no-array-sort": "off", // typescript-use-to-sorted: also reverse and splice
+    "typescript/ban-ts-comment": "off", // typescript-no-suppressions checks every kind of suppression comment
+    "unicorn/no-array-sort": "off", // typescript-use-to-sorted also checks reverse and splice
     "unicorn/no-array-reverse": "off", // typescript-use-to-sorted
 
-    // They ban a core feature, or contradict a rule above or the skill.
+    // These ban a core feature, or contradict a rule above or writing-typescript.
     "eslint/no-ternary": "off",
     "eslint/one-var": "off",
     "eslint/no-continue": "off",
@@ -70,7 +71,7 @@
     "eslint/sort-keys": "off",
     "eslint/capitalized-comments": "off",
 
-    // Another rule reports the same thing better.
+    // Another rule checks the same thing, as the comment on each line says.
     "eslint/require-await": "off", // typescript/require-await uses types
     "unicorn/no-nested-ternary": "off", // eslint/no-nested-ternary allows no nesting at all
     "unicorn/no-negated-condition": "off", // eslint/no-negated-condition
@@ -78,19 +79,19 @@
     "import/no-anonymous-default-export": "off", // import/no-default-export
     "unicorn/no-anonymous-default-export": "off", // import/no-default-export
 
-    // No signal at this volume.
+    // Each flags hundreds of lines in tau's pi-config that follow writing-typescript.
     "eslint/id-length": "off", // flags i, x and other conventional short names
     "eslint/no-magic-numbers": "off" // flags every literal, including 0, 1 and HTTP codes
   },
   "overrides": [
     {
-      // Frameworks and tools that load a default export.
+      // Frameworks and tools load the default export of these files.
       "files": [
         "**/*.config.{ts,mts,cts}",
         "**/pages/**",
         "**/app/**/{page,layout,loading,error,global-error,not-found,template,default}.{ts,tsx}",
         "**/*.stories.{ts,tsx}",
-        // pi extensions, global and project-local
+        // pi loads the default export of an extension's entry file.
         "**/agent/extensions/*.ts",
         "**/agent/extensions/*/index.ts",
         "**/.pi/extensions/*.ts",
@@ -99,15 +100,16 @@
       "rules": { "import/no-default-export": "off" }
     },
     {
-      // Test files, as the typescript-tests-* ast-grep rules find them. vitest's
-      // rules apply only here, and a test's functions are not a module's API.
+      // These globs match test files, as the typescript-tests-* ast-grep rules
+      // do. vitest's rules apply only to test files. A test's functions are not
+      // a module's API and need no explicit types.
       "files": ["**/*.{test,spec}.{ts,tsx,mts,cts}", "**/__tests__/**"],
       "plugins": ["vitest"],
       "rules": {
         "typescript/explicit-module-boundary-types": "off",
         "node/no-sync": "off", // a test may run a child process and wait for it
         "vitest/no-importing-vitest-globals": "off", // vitest defines no globals unless configured to
-        "vitest/prefer-expect-assertions": "off", // flags every test, not only those with async callbacks
+        "vitest/prefer-expect-assertions": "off", // flags every test, and matters only for async callbacks
         "vitest/prefer-describe-function-title": "off", // a describe title names the behavior
         // The formatter owns layout.
         "vitest/padding-around-all": "off",

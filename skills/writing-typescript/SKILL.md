@@ -7,10 +7,10 @@ description: TypeScript best practices. Use when you read, write or review a .ts
 
 Apply `principle-boundary-discipline`, `principle-minimize-reader-load`,
 `principle-model-the-domain` and `principle-twelve-factor` first. Where a rule names a
-check, your personal rules report it while you edit and when you commit: an ast-grep
-rule (`typescript-*`) or an oxlint rule (`plugin/rule`). Where a rule names a lint rule,
-the repo's linter can check it, if the repo has the plugin. A rule with neither depends
-on you.
+check, your personal rules report it while you edit and when you commit. A check is an
+ast-grep rule, such as `typescript-no-enums`, or an oxlint rule, such as
+`eslint/eqeqeq`. Where a rule names a lint rule, the repo's linter can check it, if the
+repo has the plugin. A rule with neither depends on you.
 
 ## Always
 

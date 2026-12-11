@@ -61,15 +61,15 @@ Prettier and vitest.
 Do not set `erasableSyntaxOnly`. It rejects the constructor parameter properties that
 `writing-typescript` uses for injected dependencies, such as
 `constructor(private readonly db: Database)`. Node's own type stripping cannot run them,
-so the project runs its source with `tsx`. `writing-typescript` checks the other syntax
-that `erasableSyntaxOnly` rejects: `typescript-no-enums` reports `enum`.
+so the project runs its source with `tsx`. The ast-grep rule `typescript-no-enums` still
+reports `enum`, which `erasableSyntaxOnly` also rejects.
 
-Do not set `strict`. TypeScript 6 and later enable it by default. The two `no...`
-options are the extra checks in `writing-typescript`'s `references/compiler-config.md`.
-Use TypeScript 7: it is the version the editor's `tsc --lsp` server needs, and 5.9
-cannot read `@tsconfig/node26`. TypeScript 7 has no JavaScript API, so a tool that
-imports `typescript`, such as typescript-eslint, needs the `@typescript/typescript6`
-alias that the TypeScript 7 release notes describe.
+Do not set `strict`. TypeScript 6 and later enable it by default. `writing-typescript`'s
+`references/compiler-config.md` requires `noUncheckedIndexedAccess` and
+`noPropertyAccessFromIndexSignature` on top of `strict`. Use TypeScript 7. The editor's
+`tsc --lsp` server needs it, and 5.9 cannot read `@tsconfig/node26`. TypeScript 7 has no
+JavaScript API, so a tool that imports `typescript`, such as typescript-eslint, needs
+the `@typescript/typescript6` alias that the TypeScript 7 release notes describe.
 
 ## Templates
 
