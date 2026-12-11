@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Print a git tree id for the working tree, untracked files included, without
+# touching the index. Diff two snapshots with `git diff <before> <after>`, and
+# undo a file with `git restore --source=<before> --worktree -- <file>`.
+set -euo pipefail
+
+index="$(mktemp -u)"
+trap 'rm -f "$index"' EXIT
+cp "$(git rev-parse --git-path index)" "$index"
+GIT_INDEX_FILE="$index" git add -A
+GIT_INDEX_FILE="$index" git write-tree
