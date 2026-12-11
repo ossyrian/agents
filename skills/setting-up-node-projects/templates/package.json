@@ -9,8 +9,8 @@
   "scripts": {
     "start": "node src/index.js",
     "test": "vitest run",
-    "lint": "biome lint .",
-    "format": "biome format --write .",
-    "check": "biome check ."
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "check": "prettier --check . && oxlint"
   }
 }

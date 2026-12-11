@@ -6,15 +6,16 @@ description: Adds TypeScript to a new Node project with a tsconfig that extends 
 # Setting Up TypeScript Projects
 
 This skill is for new projects. It adds a TypeScript layer on top of
-`setting-up-node-projects`. Do that setup first. It sets pnpm, `.nvmrc`, Biome and
-vitest.
+`setting-up-node-projects`. Do that setup first. It sets pnpm, `.nvmrc`, oxlint,
+Prettier and vitest.
 
 ## Defaults
 
 | Concern        | Default                                                                        |
 | -------------- | ------------------------------------------------------------------------------ |
 | Base config    | `@tsconfig/node<major>`, where `<major>` is the Node major version in `.nvmrc` |
-| Type checking  | `tsc` with `noEmit`                                                            |
+| Type checking  | `tsc` with `noEmit`, from TypeScript 7                                         |
+| Lint           | `oxlint --type-aware`, which runs the type-aware rules with `oxlint-tsgolint`  |
 | Running source | Node's native type stripping. On Node older than 24, use `tsx`                 |
 | Build          | None. Node runs the source                                                     |
 
@@ -28,7 +29,7 @@ vitest.
 4. **Install the tools,** matched to the Node version:
 
    ```bash
-   pnpm add -D typescript "@types/node@<major>" "@tsconfig/node<major>"
+   pnpm add -D typescript oxlint-tsgolint "@types/node@<major>" "@tsconfig/node<major>"
    ```
 
    Then edit `tsconfig.json` so that `extends` is `@tsconfig/node<major>/tsconfig.json`.
@@ -36,7 +37,8 @@ vitest.
 
    ```bash
    pnpm pkg set scripts.start="node src/index.ts" scripts.typecheck="tsc" \
-     scripts.check="biome check . && tsc"
+     scripts.lint="oxlint --type-aware" \
+     scripts.check="prettier --check . && oxlint --type-aware && tsc"
    ```
 
 6. **On Node older than 24, use `tsx`.** Native type stripping is not available there.
@@ -56,8 +58,11 @@ vitest.
 | `erasableSyntaxOnly`         | Rejects `enum`, `namespace` and parameter properties, which stripping cannot remove |
 | `verbatimModuleSyntax`       | Type-only imports must use `import type`, so stripping is safe                      |
 
-Do not set `strict`. TypeScript 6 and later enable it by default. Use TypeScript 6 or
-later: version 5.9 cannot read `@tsconfig/node26`.
+Do not set `strict`. TypeScript 6 and later enable it by default. Use TypeScript 7: it is
+the version the editor's `tsc --lsp` server needs, and 5.9 cannot read
+`@tsconfig/node26`. TypeScript 7 has no JavaScript API, so a tool that imports
+`typescript`, such as typescript-eslint, needs the `@typescript/typescript6` alias that
+the TypeScript 7 release notes describe.
 
 ## Templates
 
@@ -71,7 +76,7 @@ later: version 5.9 cannot read `@tsconfig/node26`.
 
 - [ ] `tsconfig.json` extends the `@tsconfig/node` package for the major version in
       `.nvmrc`.
-- [ ] `pnpm run check` runs Biome and `tsc`, and a type error makes it fail.
+- [ ] `pnpm run check` runs Prettier, oxlint and `tsc`, and a type error makes it fail.
 - [ ] On Node older than 24, `tsx` is installed and used in `start` and in the smoke
       test.
 - [ ] `pnpm run check`, `pnpm test` and `pnpm start` all pass, and I ran them after my

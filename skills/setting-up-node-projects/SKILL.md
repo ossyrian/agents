@@ -1,6 +1,6 @@
 ---
 name: setting-up-node-projects
-description: Sets up a new JavaScript project on Node with pnpm, an .nvmrc, Biome and vitest, and a smoke test. Use when you create a new Node or JavaScript project or package from scratch.
+description: Sets up a new JavaScript project on Node with pnpm, an .nvmrc, oxlint, Prettier and vitest, and a smoke test. Use when you create a new Node or JavaScript project or package from scratch.
 ---
 
 # Setting Up Node Projects
@@ -15,13 +15,14 @@ files it lacks, and follow the conventions it already has.
 | Package manager | `pnpm`, always. Never `npm` or `yarn`. Commit `pnpm-lock.yaml`.    |
 | Node version    | The latest LTS, in `.nvmrc`, unless the user names another version |
 | Test runner     | `vitest`, with a `test` script                                     |
-| Lint and format | `biome`, with minimal config                                       |
+| Lint            | `oxlint`, with no config file                                      |
+| Format          | `prettier`, with no config file                                    |
 | Build           | None. Node runs the source                                         |
 
 ## Steps
 
 1. **Look for conventions first.** Check the parent workspace, sibling projects and any
-   rules the user gave. If they use ESLint, Prettier or Jest, follow them, and take only
+   rules the user gave. If they use ESLint, Biome or Jest, follow them, and take only
    the parts of this skill that do not conflict.
 2. **Find the latest LTS major version:**
 
@@ -38,7 +39,7 @@ files it lacks, and follow the conventions it already has.
 5. **Install the tools:**
 
    ```bash
-   pnpm add -D vitest @biomejs/biome
+   pnpm add -D vitest oxlint prettier
    pnpm pkg set packageManager="pnpm@$(pnpm --version)"
    ```
 
@@ -51,8 +52,8 @@ files it lacks, and follow the conventions it already has.
 | -------------------- | ----------------------------------------------------------------- |
 | `.nvmrc`             | The Node major version. Edit it to match step 2                   |
 | `package.json`       | Scripts: `start`, `test`, `lint`, `format`, `check`               |
-| `biome.json`         | The recommended rules, spaces for indentation, and sorted imports |
 | `.gitignore`         | `node_modules`, build output, and `.env` files                    |
+| `.prettierignore`    | `pnpm-lock.yaml`, which pnpm writes in its own format             |
 | `src/index.js`       | An entrypoint that exports `greet` and prints a greeting when run |
 | `test/smoke.test.js` | The default tests, described below                                |
 
@@ -72,5 +73,6 @@ snapshot tests, or tests that read back a config value.
 - [ ] `.nvmrc` holds the major version, and `engines.node` matches it.
 - [ ] `pnpm run check`, `pnpm test` and `pnpm start` all pass, and I ran them after my
       last edit.
-- [ ] No ESLint, Prettier or Jest config was added, unless the project already used
-      them.
+- [ ] No oxlint or Prettier config file was added. Their defaults apply.
+      `.prettierignore` lists only `pnpm-lock.yaml`.
+- [ ] No ESLint, Biome or Jest config was added, unless the project already used them.
