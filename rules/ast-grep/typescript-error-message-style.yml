@@ -1,0 +1,67 @@
+id: typescript-error-message-style
+language: typescript
+severity: warning
+message: >-
+  Write an error message as a lowercase fragment with no period at the end, and
+  put the context after a colon, such as "failed to connect: timeout after
+  5000ms". A caller wraps it in its own message.
+rule:
+  all:
+    - any:
+        - kind: string
+        - kind: template_string
+    - any:
+        - regex: ^.[A-Z][a-z]
+        - regex: '[^.][.!].$'
+  nthChild: 1
+  inside:
+    kind: arguments
+    inside:
+      kind: new_expression
+      has:
+        field: constructor
+        regex: Error$
+ignores:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/__tests__/**"
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-error-message-style
+language: tsx
+severity: warning
+message: >-
+  Write an error message as a lowercase fragment with no period at the end, and
+  put the context after a colon, such as "failed to connect: timeout after
+  5000ms". A caller wraps it in its own message.
+rule:
+  all:
+    - any:
+        - kind: string
+        - kind: template_string
+    - any:
+        - regex: ^.[A-Z][a-z]
+        - regex: '[^.][.!].$'
+  nthChild: 1
+  inside:
+    kind: arguments
+    inside:
+      kind: new_expression
+      has:
+        field: constructor
+        regex: Error$
+ignores:
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/__tests__/**"
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

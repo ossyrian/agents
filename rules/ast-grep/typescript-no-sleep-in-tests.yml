@@ -1,0 +1,59 @@
+id: typescript-no-sleep-in-tests
+language: typescript
+severity: warning
+message: >-
+  Do not wait for real time in a test. Wait on the promise or the event, poll
+  a condition with a timeout, or use fake timers, such as vi.useFakeTimers().
+rule:
+  any:
+    - pattern: setTimeout($$$)
+    - pattern: sleep($$$)
+    - pattern: delay($$$)
+    - pattern: $M.sleep($$$)
+    - pattern: $M.waitForTimeout($$$)
+  inside:
+    stopBy: end
+    kind: await_expression
+files:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/__tests__/**/*.ts"
+  - "**/test/**/*.ts"
+  - "**/tests/**/*.ts"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-sleep-in-tests
+language: tsx
+severity: warning
+message: >-
+  Do not wait for real time in a test. Wait on the promise or the event, poll
+  a condition with a timeout, or use fake timers, such as vi.useFakeTimers().
+rule:
+  any:
+    - pattern: setTimeout($$$)
+    - pattern: sleep($$$)
+    - pattern: delay($$$)
+    - pattern: $M.sleep($$$)
+    - pattern: $M.waitForTimeout($$$)
+  inside:
+    stopBy: end
+    kind: await_expression
+files:
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/__tests__/**/*.tsx"
+  - "**/test/**/*.tsx"
+  - "**/tests/**/*.tsx"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

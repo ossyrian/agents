@@ -1,0 +1,41 @@
+id: typescript-descriptive-type-parameters
+language: typescript
+severity: warning
+message: With several type parameters, give each a name that says what it holds, such as TItem and TKey, instead of a single letter.
+rule:
+  kind: type_parameter
+  has:
+    field: name
+    regex: ^[A-Z]$
+  inside:
+    kind: type_parameters
+    has:
+      nthChild: 2
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-descriptive-type-parameters
+language: tsx
+severity: warning
+message: With several type parameters, give each a name that says what it holds, such as TItem and TKey, instead of a single letter.
+rule:
+  kind: type_parameter
+  has:
+    field: name
+    regex: ^[A-Z]$
+  inside:
+    kind: type_parameters
+    has:
+      nthChild: 2
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

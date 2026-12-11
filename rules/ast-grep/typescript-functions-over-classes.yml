@@ -1,0 +1,75 @@
+id: typescript-functions-over-classes
+language: typescript
+severity: warning
+message: >-
+  This class has only methods: no constructor, no fields and no base class.
+  Write plain functions instead, and keep a class for code that takes its
+  dependencies in the constructor or owns state.
+rule:
+  kind: class_declaration
+  not:
+    any:
+      - has:
+          kind: class_heritage
+      - has:
+          field: body
+          has:
+            kind: method_definition
+            has:
+              field: name
+              regex: ^constructor$
+      - has:
+          field: body
+          has:
+            kind: public_field_definition
+      - has:
+          kind: decorator
+      - inside:
+          kind: export_statement
+          has:
+            kind: decorator
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-functions-over-classes
+language: tsx
+severity: warning
+message: >-
+  This class has only methods: no constructor, no fields and no base class.
+  Write plain functions instead, and keep a class for code that takes its
+  dependencies in the constructor or owns state.
+rule:
+  kind: class_declaration
+  not:
+    any:
+      - has:
+          kind: class_heritage
+      - has:
+          field: body
+          has:
+            kind: method_definition
+            has:
+              field: name
+              regex: ^constructor$
+      - has:
+          field: body
+          has:
+            kind: public_field_definition
+      - has:
+          kind: decorator
+      - inside:
+          kind: export_statement
+          has:
+            kind: decorator
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

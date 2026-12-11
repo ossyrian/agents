@@ -1,0 +1,131 @@
+id: typescript-no-swallowed-errors
+language: typescript
+severity: warning
+message: >-
+  This catch drops the error. Catch only the errors you can handle here, and
+  rethrow the rest. If you recover, log the error with the ids that find the
+  failed work. If nothing here can handle it, remove the try.
+rule:
+  any:
+    - kind: catch_clause
+      not:
+        has:
+          field: body
+          has:
+            stopBy: end
+            kind: throw_statement
+      any:
+        - not:
+            has:
+              field: parameter
+              regex: .
+        - all:
+            - has:
+                field: parameter
+                kind: identifier
+                pattern: $E
+            - not:
+                has:
+                  field: body
+                  has:
+                    stopBy: end
+                    kind: identifier
+                    pattern: $E
+    - kind: call_expression
+      all:
+        - has:
+            field: function
+            kind: member_expression
+            has:
+              field: property
+              regex: ^catch$
+        - has:
+            field: arguments
+            has:
+              nthChild: 1
+              any:
+                - kind: arrow_function
+                  has:
+                    field: body
+                    any:
+                      - regex: ^\{\s*\}$
+                      - kind: undefined
+                      - kind: "null"
+                      - kind: "false"
+                - kind: function_expression
+                  has:
+                    field: body
+                    regex: ^\{\s*\}$
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-swallowed-errors
+language: tsx
+severity: warning
+message: >-
+  This catch drops the error. Catch only the errors you can handle here, and
+  rethrow the rest. If you recover, log the error with the ids that find the
+  failed work. If nothing here can handle it, remove the try.
+rule:
+  any:
+    - kind: catch_clause
+      not:
+        has:
+          field: body
+          has:
+            stopBy: end
+            kind: throw_statement
+      any:
+        - not:
+            has:
+              field: parameter
+              regex: .
+        - all:
+            - has:
+                field: parameter
+                kind: identifier
+                pattern: $E
+            - not:
+                has:
+                  field: body
+                  has:
+                    stopBy: end
+                    kind: identifier
+                    pattern: $E
+    - kind: call_expression
+      all:
+        - has:
+            field: function
+            kind: member_expression
+            has:
+              field: property
+              regex: ^catch$
+        - has:
+            field: arguments
+            has:
+              nthChild: 1
+              any:
+                - kind: arrow_function
+                  has:
+                    field: body
+                    any:
+                      - regex: ^\{\s*\}$
+                      - kind: undefined
+                      - kind: "null"
+                      - kind: "false"
+                - kind: function_expression
+                  has:
+                    field: body
+                    regex: ^\{\s*\}$
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

@@ -1,0 +1,57 @@
+id: typescript-doc-comments-on-exports-only
+language: typescript
+severity: warning
+message: >-
+  Doc comments are for exported API. Name this declaration so it explains
+  itself, and delete the comment. If the comment says what the signature
+  cannot, such as units, ranges, side effects or errors, export the
+  declaration or move that fact into a type.
+rule:
+  kind: comment
+  regex: ^/\*\*
+  not:
+    regex: ^/\*\*\s*@(jsx|jsxImportSource|jsxRuntime|vitest-environment|jest-environment)\b
+  inside:
+    kind: program
+  precedes:
+    not:
+      any:
+        - kind: export_statement
+        - kind: comment
+        - kind: ambient_declaration
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-doc-comments-on-exports-only
+language: tsx
+severity: warning
+message: >-
+  Doc comments are for exported API. Name this declaration so it explains
+  itself, and delete the comment. If the comment says what the signature
+  cannot, such as units, ranges, side effects or errors, export the
+  declaration or move that fact into a type.
+rule:
+  kind: comment
+  regex: ^/\*\*
+  not:
+    regex: ^/\*\*\s*@(jsx|jsxImportSource|jsxRuntime|vitest-environment|jest-environment)\b
+  inside:
+    kind: program
+  precedes:
+    not:
+      any:
+        - kind: export_statement
+        - kind: comment
+        - kind: ambient_declaration
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

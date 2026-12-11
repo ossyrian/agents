@@ -1,0 +1,101 @@
+id: typescript-no-negative-booleans
+language: typescript
+severity: warning
+message: >-
+  This boolean has a negative name, so !isNotReady and similar double
+  negatives follow. Name the positive case, such as isEnabled instead of
+  isDisabled, and flip the value.
+utils:
+  negative-name:
+    regex: ^((is|has|can|should|will|was)(Not|No|Non)[A-Z]\w*|(not|no|non)[A-Z]\w*|isDisabled|isHidden|isInvalid|isInactive|isUnavailable)$
+rule:
+  any:
+    - kind: variable_declarator
+      has:
+        field: name
+        matches: negative-name
+      any:
+        - has:
+            field: value
+            any:
+              - kind: "true"
+              - kind: "false"
+              - kind: unary_expression
+                regex: ^!
+        - has:
+            field: type
+            regex: ^:\s*boolean$
+    - any:
+        - kind: property_signature
+        - kind: public_field_definition
+        - kind: required_parameter
+        - kind: optional_parameter
+      all:
+        - any:
+            - has:
+                field: name
+                matches: negative-name
+            - has:
+                field: pattern
+                matches: negative-name
+        - has:
+            field: type
+            regex: ^\??:\s*boolean$
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-negative-booleans
+language: tsx
+severity: warning
+message: >-
+  This boolean has a negative name, so !isNotReady and similar double
+  negatives follow. Name the positive case, such as isEnabled instead of
+  isDisabled, and flip the value.
+utils:
+  negative-name:
+    regex: ^((is|has|can|should|will|was)(Not|No|Non)[A-Z]\w*|(not|no|non)[A-Z]\w*|isDisabled|isHidden|isInvalid|isInactive|isUnavailable)$
+rule:
+  any:
+    - kind: variable_declarator
+      has:
+        field: name
+        matches: negative-name
+      any:
+        - has:
+            field: value
+            any:
+              - kind: "true"
+              - kind: "false"
+              - kind: unary_expression
+                regex: ^!
+        - has:
+            field: type
+            regex: ^:\s*boolean$
+    - any:
+        - kind: property_signature
+        - kind: public_field_definition
+        - kind: required_parameter
+        - kind: optional_parameter
+      all:
+        - any:
+            - has:
+                field: name
+                matches: negative-name
+            - has:
+                field: pattern
+                matches: negative-name
+        - has:
+            field: type
+            regex: ^\??:\s*boolean$
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

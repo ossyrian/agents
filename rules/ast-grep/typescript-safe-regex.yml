@@ -1,0 +1,61 @@
+id: typescript-safe-regex
+language: typescript
+severity: warning
+message: >-
+  This regular expression repeats a group that itself repeats, such as (a+)+.
+  On some input it backtracks for an exponential time, and it can block the
+  event loop. Remove the inner or the outer quantifier, or anchor the pattern
+  and use character classes that cannot overlap.
+utils:
+  nested-quantifier:
+    regex: \((\?:)?(\\.|\[([^\]\\]|\\.)*\]|[^()\[\]\\|])[+*]\)([+*]|\{\d*,\d*\})
+rule:
+  any:
+    - kind: regex_pattern
+      matches: nested-quantifier
+    - kind: string
+      matches: nested-quantifier
+      inside:
+        kind: arguments
+        inside:
+          any:
+            - pattern: new RegExp($$$)
+            - pattern: RegExp($$$)
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-safe-regex
+language: tsx
+severity: warning
+message: >-
+  This regular expression repeats a group that itself repeats, such as (a+)+.
+  On some input it backtracks for an exponential time, and it can block the
+  event loop. Remove the inner or the outer quantifier, or anchor the pattern
+  and use character classes that cannot overlap.
+utils:
+  nested-quantifier:
+    regex: \((\?:)?(\\.|\[([^\]\\]|\\.)*\]|[^()\[\]\\|])[+*]\)([+*]|\{\d*,\d*\})
+rule:
+  any:
+    - kind: regex_pattern
+      matches: nested-quantifier
+    - kind: string
+      matches: nested-quantifier
+      inside:
+        kind: arguments
+        inside:
+          any:
+            - pattern: new RegExp($$$)
+            - pattern: RegExp($$$)
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

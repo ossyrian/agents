@@ -1,0 +1,35 @@
+id: typescript-no-enums
+language: typescript
+severity: warning
+message: >-
+  Use a union of string literals instead of an enum, such as
+  type Status = 'pending' | 'active'. A union composes with discriminated
+  unions and emits no runtime code. If you need the values at runtime, derive
+  the type from a const array.
+rule:
+  kind: enum_declaration
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-enums
+language: tsx
+severity: warning
+message: >-
+  Use a union of string literals instead of an enum, such as
+  type Status = 'pending' | 'active'. A union composes with discriminated
+  unions and emits no runtime code. If you need the values at runtime, derive
+  the type from a const array.
+rule:
+  kind: enum_declaration
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

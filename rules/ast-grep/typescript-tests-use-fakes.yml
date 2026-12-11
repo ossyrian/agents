@@ -1,0 +1,75 @@
+id: typescript-tests-use-fakes
+language: typescript
+severity: warning
+message: >-
+  Do not mock. Test behavior through a fake implementation or a local backend,
+  and assert on results, not on calls.
+rule:
+  any:
+    - pattern: vi.mock($$$)
+    - pattern: vi.doMock($$$)
+    - pattern: vi.fn($$$)
+    - pattern: vi.spyOn($$$)
+    - pattern: jest.mock($$$)
+    - pattern: jest.doMock($$$)
+    - pattern: jest.fn($$$)
+    - pattern: jest.spyOn($$$)
+    - pattern: mock($$$)
+    - pattern: spyOn($$$)
+    - kind: property_identifier
+      regex: ^(toHaveBeenCalled|toHaveBeenCalledWith|toHaveBeenCalledTimes|toHaveBeenLastCalledWith|toHaveBeenNthCalledWith|toBeCalled|toBeCalledWith)$
+    - kind: import_statement
+      has:
+        field: source
+        regex: ^["'](sinon|ts-mockito|jest-mock-extended|vitest-mock-extended|testdouble)["']$
+files:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/__tests__/**/*.ts"
+  - "**/test/**/*.ts"
+  - "**/tests/**/*.ts"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-tests-use-fakes
+language: tsx
+severity: warning
+message: >-
+  Do not mock. Test behavior through a fake implementation or a local backend,
+  and assert on results, not on calls.
+rule:
+  any:
+    - pattern: vi.mock($$$)
+    - pattern: vi.doMock($$$)
+    - pattern: vi.fn($$$)
+    - pattern: vi.spyOn($$$)
+    - pattern: jest.mock($$$)
+    - pattern: jest.doMock($$$)
+    - pattern: jest.fn($$$)
+    - pattern: jest.spyOn($$$)
+    - pattern: mock($$$)
+    - pattern: spyOn($$$)
+    - kind: property_identifier
+      regex: ^(toHaveBeenCalled|toHaveBeenCalledWith|toHaveBeenCalledTimes|toHaveBeenLastCalledWith|toHaveBeenNthCalledWith|toBeCalled|toBeCalledWith)$
+    - kind: import_statement
+      has:
+        field: source
+        regex: ^["'](sinon|ts-mockito|jest-mock-extended|vitest-mock-extended|testdouble)["']$
+files:
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/__tests__/**/*.tsx"
+  - "**/test/**/*.tsx"
+  - "**/tests/**/*.tsx"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

@@ -1,0 +1,161 @@
+id: typescript-no-forwarding-functions
+language: typescript
+severity: warning
+message: >-
+  This function only calls another function with the same arguments. It adds a
+  name and a jump and nothing else. Let callers call the target, or move the
+  logic here and delete the target.
+utils:
+  sole-statement:
+    any:
+      - kind: return_statement
+      - kind: expression_statement
+    inside:
+      kind: statement_block
+      not:
+        has:
+          nthChild: 2
+      inside:
+        field: body
+        any:
+          - kind: function_declaration
+          - kind: method_definition
+  forwarded-arguments:
+    kind: arguments
+    inside:
+      kind: call_expression
+      inside:
+        any:
+          - matches: sole-statement
+          - kind: await_expression
+            inside:
+              matches: sole-statement
+  param-1: { nthChild: 1, has: { field: pattern, kind: identifier, pattern: $A } }
+  param-2: { nthChild: 2, has: { field: pattern, kind: identifier, pattern: $B } }
+  param-3: { nthChild: 3, has: { field: pattern, kind: identifier, pattern: $C } }
+rule:
+  all:
+    - any:
+        - kind: function_declaration
+        - kind: method_definition
+          not:
+            any:
+              - has:
+                  field: name
+                  regex: ^constructor$
+              - inside:
+                  kind: object
+    - not:
+        has:
+          field: body
+          has:
+            stopBy: end
+            kind: super
+    - not:
+        has:
+          field: parameters
+          has:
+            any:
+              - has: { field: value, regex: . }
+              - has: { kind: accessibility_modifier }
+    - any:
+        - all:
+            - has: { field: parameters, not: { has: { nthChild: 1 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, not: { has: { nthChild: 1 } } }
+        - all:
+            - has: { field: parameters, has: { matches: param-1 }, not: { has: { nthChild: 2 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, has: { nthChild: 1, pattern: $A }, not: { has: { nthChild: 2 } } }
+        - all:
+            - has: { field: parameters, all: [{ has: { matches: param-1 } }, { has: { matches: param-2 } }], not: { has: { nthChild: 3 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, all: [{ has: { nthChild: 1, pattern: $A } }, { has: { nthChild: 2, pattern: $B } }], not: { has: { nthChild: 3 } } }
+        - all:
+            - has: { field: parameters, all: [{ has: { matches: param-1 } }, { has: { matches: param-2 } }, { has: { matches: param-3 } }], not: { has: { nthChild: 4 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, all: [{ has: { nthChild: 1, pattern: $A } }, { has: { nthChild: 2, pattern: $B } }, { has: { nthChild: 3, pattern: $C } }], not: { has: { nthChild: 4 } } }
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-forwarding-functions
+language: tsx
+severity: warning
+message: >-
+  This function only calls another function with the same arguments. It adds a
+  name and a jump and nothing else. Let callers call the target, or move the
+  logic here and delete the target.
+utils:
+  sole-statement:
+    any:
+      - kind: return_statement
+      - kind: expression_statement
+    inside:
+      kind: statement_block
+      not:
+        has:
+          nthChild: 2
+      inside:
+        field: body
+        any:
+          - kind: function_declaration
+          - kind: method_definition
+  forwarded-arguments:
+    kind: arguments
+    inside:
+      kind: call_expression
+      inside:
+        any:
+          - matches: sole-statement
+          - kind: await_expression
+            inside:
+              matches: sole-statement
+  param-1: { nthChild: 1, has: { field: pattern, kind: identifier, pattern: $A } }
+  param-2: { nthChild: 2, has: { field: pattern, kind: identifier, pattern: $B } }
+  param-3: { nthChild: 3, has: { field: pattern, kind: identifier, pattern: $C } }
+rule:
+  all:
+    - any:
+        - kind: function_declaration
+        - kind: method_definition
+          not:
+            any:
+              - has:
+                  field: name
+                  regex: ^constructor$
+              - inside:
+                  kind: object
+    - not:
+        has:
+          field: body
+          has:
+            stopBy: end
+            kind: super
+    - not:
+        has:
+          field: parameters
+          has:
+            any:
+              - has: { field: value, regex: . }
+              - has: { kind: accessibility_modifier }
+    - any:
+        - all:
+            - has: { field: parameters, not: { has: { nthChild: 1 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, not: { has: { nthChild: 1 } } }
+        - all:
+            - has: { field: parameters, has: { matches: param-1 }, not: { has: { nthChild: 2 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, has: { nthChild: 1, pattern: $A }, not: { has: { nthChild: 2 } } }
+        - all:
+            - has: { field: parameters, all: [{ has: { matches: param-1 } }, { has: { matches: param-2 } }], not: { has: { nthChild: 3 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, all: [{ has: { nthChild: 1, pattern: $A } }, { has: { nthChild: 2, pattern: $B } }], not: { has: { nthChild: 3 } } }
+        - all:
+            - has: { field: parameters, all: [{ has: { matches: param-1 } }, { has: { matches: param-2 } }, { has: { matches: param-3 } }], not: { has: { nthChild: 4 } } }
+            - has: { stopBy: end, matches: forwarded-arguments, all: [{ has: { nthChild: 1, pattern: $A } }, { has: { nthChild: 2, pattern: $B } }, { has: { nthChild: 3, pattern: $C } }], not: { has: { nthChild: 4 } } }
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

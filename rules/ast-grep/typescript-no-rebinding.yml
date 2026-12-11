@@ -1,0 +1,135 @@
+id: typescript-no-rebinding
+language: typescript
+severity: warning
+message: >-
+  This assigns a new value to a name that already holds one. Give each value
+  its own const. When a value has several cases, write a small function that
+  returns each case. Reassignment inside a loop is fine when it accumulates,
+  such as a running total or a found flag.
+utils:
+  function-like:
+    any:
+      - kind: function_declaration
+      - kind: function_expression
+      - kind: arrow_function
+      - kind: method_definition
+      - kind: generator_function_declaration
+  loop:
+    any:
+      - kind: for_statement
+      - kind: for_in_statement
+      - kind: while_statement
+      - kind: do_statement
+rule:
+  all:
+    - kind: assignment_expression
+    - has:
+        field: left
+        kind: identifier
+        pattern: $N
+    - not:
+        inside:
+          stopBy:
+            matches: function-like
+          matches: loop
+    - any:
+        - inside:
+            stopBy:
+              matches: function-like
+            matches: function-like
+            has:
+              field: parameters
+              has:
+                has:
+                  field: pattern
+                  kind: identifier
+                  pattern: $N
+        - inside:
+            stopBy:
+              matches: function-like
+            matches: function-like
+            has:
+              field: body
+              has:
+                kind: lexical_declaration
+                regex: ^let\b
+                has:
+                  kind: variable_declarator
+                  has:
+                    field: name
+                    pattern: $N
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-rebinding
+language: tsx
+severity: warning
+message: >-
+  This assigns a new value to a name that already holds one. Give each value
+  its own const. When a value has several cases, write a small function that
+  returns each case. Reassignment inside a loop is fine when it accumulates,
+  such as a running total or a found flag.
+utils:
+  function-like:
+    any:
+      - kind: function_declaration
+      - kind: function_expression
+      - kind: arrow_function
+      - kind: method_definition
+      - kind: generator_function_declaration
+  loop:
+    any:
+      - kind: for_statement
+      - kind: for_in_statement
+      - kind: while_statement
+      - kind: do_statement
+rule:
+  all:
+    - kind: assignment_expression
+    - has:
+        field: left
+        kind: identifier
+        pattern: $N
+    - not:
+        inside:
+          stopBy:
+            matches: function-like
+          matches: loop
+    - any:
+        - inside:
+            stopBy:
+              matches: function-like
+            matches: function-like
+            has:
+              field: parameters
+              has:
+                has:
+                  field: pattern
+                  kind: identifier
+                  pattern: $N
+        - inside:
+            stopBy:
+              matches: function-like
+            matches: function-like
+            has:
+              field: body
+              has:
+                kind: lexical_declaration
+                regex: ^let\b
+                has:
+                  kind: variable_declarator
+                  has:
+                    field: name
+                    pattern: $N
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

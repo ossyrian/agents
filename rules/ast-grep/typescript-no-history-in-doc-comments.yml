@@ -1,0 +1,43 @@
+id: typescript-no-history-in-doc-comments
+language: typescript
+severity: warning
+message: A doc comment says what the code does now. Put tickets, pull requests, phases and the history of the change in the commit message.
+rule:
+  kind: comment
+  regex: ^/\*\*
+  any:
+    - regex: \b([Pp]hase \d+[a-z]?|POC|[Pp]rototype|ERD|PR ?#?\d+)\b
+    - regex: (^|\s)#\d{3,}\b
+    - all:
+        - regex: \b[A-Z][A-Z0-9]{1,9}-\d+\b
+        - not:
+            regex: \b(UTF|SHA|ISO|RFC|CVE|GHSA|AES|ECMA|ES|IEEE|HTTP|TLS)-\d
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-history-in-doc-comments
+language: tsx
+severity: warning
+message: A doc comment says what the code does now. Put tickets, pull requests, phases and the history of the change in the commit message.
+rule:
+  kind: comment
+  regex: ^/\*\*
+  any:
+    - regex: \b([Pp]hase \d+[a-z]?|POC|[Pp]rototype|ERD|PR ?#?\d+)\b
+    - regex: (^|\s)#\d{3,}\b
+    - all:
+        - regex: \b[A-Z][A-Z0-9]{1,9}-\d+\b
+        - not:
+            regex: \b(UTF|SHA|ISO|RFC|CVE|GHSA|AES|ECMA|ES|IEEE|HTTP|TLS)-\d
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

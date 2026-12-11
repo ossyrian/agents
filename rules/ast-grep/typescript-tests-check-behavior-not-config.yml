@@ -1,0 +1,173 @@
+id: typescript-tests-check-behavior-not-config
+language: typescript
+severity: warning
+message: >-
+  This test asserts that a setting or a constant equals a literal. It only
+  repeats the declaration, so it fails when the config changes and passes when
+  the behavior breaks. Assert what the code does with the value instead: set
+  the value in the test, run the code, and check the result.
+utils:
+  config-value:
+    any:
+      - regex: ^(config|settings|env|cfg)(\.\w+|\[[^\[\]]+\])+$
+        not:
+          inside:
+            stopBy: end
+            any:
+              - kind: arrow_function
+              - kind: function_expression
+              - kind: function_declaration
+            has:
+              stopBy: end
+              any:
+                - kind: variable_declarator
+                  has:
+                    field: name
+                    regex: ^(config|settings|env|cfg)$
+                - kind: shorthand_property_identifier_pattern
+                  regex: ^(config|settings|env|cfg)$
+                - kind: required_parameter
+                  has:
+                    field: pattern
+                    regex: ^(config|settings|env|cfg)$
+      - regex: ^(\w+\.)*[A-Z][A-Z0-9_]+(\.\w+|\[[^\[\]]+\])*$
+      - regex: ^process\.env(\.\w+|\[[^\[\]]+\])$
+  literal:
+    any:
+      - kind: string
+      - kind: number
+      - kind: "true"
+      - kind: "false"
+      - kind: "null"
+      - kind: undefined
+      - kind: template_string
+        not:
+          has:
+            kind: template_substitution
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: member_expression
+        all:
+          - has:
+              field: object
+              pattern: expect($V)
+          - has:
+              field: property
+              regex: ^(toBe|toEqual|toStrictEqual)$
+    - has:
+        field: arguments
+        has:
+          nthChild: 1
+          matches: literal
+    - has:
+        field: function
+        has:
+          field: object
+          has:
+            field: arguments
+            has:
+              nthChild: 1
+              matches: config-value
+files:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "**/__tests__/**/*.ts"
+  - "**/test/**/*.ts"
+  - "**/tests/**/*.ts"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-tests-check-behavior-not-config
+language: tsx
+severity: warning
+message: >-
+  This test asserts that a setting or a constant equals a literal. It only
+  repeats the declaration, so it fails when the config changes and passes when
+  the behavior breaks. Assert what the code does with the value instead: set
+  the value in the test, run the code, and check the result.
+utils:
+  config-value:
+    any:
+      - regex: ^(config|settings|env|cfg)(\.\w+|\[[^\[\]]+\])+$
+        not:
+          inside:
+            stopBy: end
+            any:
+              - kind: arrow_function
+              - kind: function_expression
+              - kind: function_declaration
+            has:
+              stopBy: end
+              any:
+                - kind: variable_declarator
+                  has:
+                    field: name
+                    regex: ^(config|settings|env|cfg)$
+                - kind: shorthand_property_identifier_pattern
+                  regex: ^(config|settings|env|cfg)$
+                - kind: required_parameter
+                  has:
+                    field: pattern
+                    regex: ^(config|settings|env|cfg)$
+      - regex: ^(\w+\.)*[A-Z][A-Z0-9_]+(\.\w+|\[[^\[\]]+\])*$
+      - regex: ^process\.env(\.\w+|\[[^\[\]]+\])$
+  literal:
+    any:
+      - kind: string
+      - kind: number
+      - kind: "true"
+      - kind: "false"
+      - kind: "null"
+      - kind: undefined
+      - kind: template_string
+        not:
+          has:
+            kind: template_substitution
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: member_expression
+        all:
+          - has:
+              field: object
+              pattern: expect($V)
+          - has:
+              field: property
+              regex: ^(toBe|toEqual|toStrictEqual)$
+    - has:
+        field: arguments
+        has:
+          nthChild: 1
+          matches: literal
+    - has:
+        field: function
+        has:
+          field: object
+          has:
+            field: arguments
+            has:
+              nthChild: 1
+              matches: config-value
+files:
+  - "**/*.test.tsx"
+  - "**/*.spec.tsx"
+  - "**/__tests__/**/*.tsx"
+  - "**/test/**/*.tsx"
+  - "**/tests/**/*.tsx"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

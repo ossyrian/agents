@@ -1,0 +1,97 @@
+id: typescript-no-mechanism-names
+language: typescript
+severity: warning
+message: >-
+  This name says how the code runs, not what it does. Name the domain action,
+  such as assignQueueItem instead of handle. Name a class for what it is, such
+  as ConversationStore or TokenProvider instead of a Manager, Wrapper or
+  Handler. A name that a framework needs keeps its name.
+rule:
+  any:
+    - kind: function_declaration
+      has:
+        field: name
+        regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+    - kind: variable_declarator
+      all:
+        - has:
+            field: name
+            regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+        - has:
+            field: value
+            any:
+              - kind: arrow_function
+              - kind: function_expression
+    - kind: method_definition
+      has:
+        field: name
+        regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+      not:
+        inside:
+          stopBy: end
+          kind: class_declaration
+          has:
+            kind: class_heritage
+    - kind: class_declaration
+      has:
+        field: name
+        regex: (Manager|Wrapper|Handler)$
+      not:
+        has:
+          kind: class_heritage
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-mechanism-names
+language: tsx
+severity: warning
+message: >-
+  This name says how the code runs, not what it does. Name the domain action,
+  such as assignQueueItem instead of handle. Name a class for what it is, such
+  as ConversationStore or TokenProvider instead of a Manager, Wrapper or
+  Handler. A name that a framework needs keeps its name.
+rule:
+  any:
+    - kind: function_declaration
+      has:
+        field: name
+        regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+    - kind: variable_declarator
+      all:
+        - has:
+            field: name
+            regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+        - has:
+            field: value
+            any:
+              - kind: arrow_function
+              - kind: function_expression
+    - kind: method_definition
+      has:
+        field: name
+        regex: ^(handle|dispatch|process|manage|do|do[A-Z]\w*)$
+      not:
+        inside:
+          stopBy: end
+          kind: class_declaration
+          has:
+            kind: class_heritage
+    - kind: class_declaration
+      has:
+        field: name
+        regex: (Manager|Wrapper|Handler)$
+      not:
+        has:
+          kind: class_heritage
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

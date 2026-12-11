@@ -1,0 +1,73 @@
+id: typescript-no-double-assertion
+language: typescript
+severity: warning
+message: >-
+  An assertion through unknown or any forces a type that TypeScript says is
+  wrong. Fix the type, or validate the value with a schema or a type guard so
+  TypeScript narrows it.
+rule:
+  any:
+    - kind: as_expression
+      has:
+        nthChild: 1
+        kind: as_expression
+        has:
+          nthChild: 2
+          regex: ^(unknown|any)$
+    - kind: as_expression
+      has:
+        nthChild: 1
+        kind: parenthesized_expression
+        has:
+          kind: as_expression
+          has:
+            nthChild: 2
+            regex: ^(unknown|any)$
+    - kind: as_expression
+      has:
+        nthChild: 2
+        regex: ^any$
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-double-assertion
+language: tsx
+severity: warning
+message: >-
+  An assertion through unknown or any forces a type that TypeScript says is
+  wrong. Fix the type, or validate the value with a schema or a type guard so
+  TypeScript narrows it.
+rule:
+  any:
+    - kind: as_expression
+      has:
+        nthChild: 1
+        kind: as_expression
+        has:
+          nthChild: 2
+          regex: ^(unknown|any)$
+    - kind: as_expression
+      has:
+        nthChild: 1
+        kind: parenthesized_expression
+        has:
+          kind: as_expression
+          has:
+            nthChild: 2
+            regex: ^(unknown|any)$
+    - kind: as_expression
+      has:
+        nthChild: 2
+        regex: ^any$
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

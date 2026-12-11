@@ -1,0 +1,73 @@
+id: typescript-use-to-sorted
+language: typescript
+severity: warning
+message: >-
+  sort(), reverse() and splice() change the array in place, and this code uses
+  the result as a new value. Use toSorted(), toReversed() or toSpliced(), which
+  return a copy and leave the original alone.
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: member_expression
+    has:
+      field: property
+      regex: ^(sort|reverse|splice)$
+  not:
+    any:
+      - inside:
+          kind: expression_statement
+      - has:
+          field: function
+          has:
+            field: object
+            any:
+              - kind: call_expression
+              - kind: array
+                has:
+                  kind: spread_element
+              - pattern: "[...$X]"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-use-to-sorted
+language: tsx
+severity: warning
+message: >-
+  sort(), reverse() and splice() change the array in place, and this code uses
+  the result as a new value. Use toSorted(), toReversed() or toSpliced(), which
+  return a copy and leave the original alone.
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: member_expression
+    has:
+      field: property
+      regex: ^(sort|reverse|splice)$
+  not:
+    any:
+      - inside:
+          kind: expression_statement
+      - has:
+          field: function
+          has:
+            field: object
+            any:
+              - kind: call_expression
+              - kind: array
+                has:
+                  kind: spread_element
+              - pattern: "[...$X]"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

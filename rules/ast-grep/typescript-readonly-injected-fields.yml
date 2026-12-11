@@ -1,0 +1,49 @@
+id: typescript-readonly-injected-fields
+language: typescript
+severity: warning
+message: Declare an injected dependency as private readonly, so the class cannot replace or expose it.
+rule:
+  kind: required_parameter
+  has:
+    kind: accessibility_modifier
+  not:
+    regex: ^(private|protected)\s+readonly\b
+  inside:
+    kind: formal_parameters
+    inside:
+      kind: method_definition
+      has:
+        field: name
+        regex: ^constructor$
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-readonly-injected-fields
+language: tsx
+severity: warning
+message: Declare an injected dependency as private readonly, so the class cannot replace or expose it.
+rule:
+  kind: required_parameter
+  has:
+    kind: accessibility_modifier
+  not:
+    regex: ^(private|protected)\s+readonly\b
+  inside:
+    kind: formal_parameters
+    inside:
+      kind: method_definition
+      has:
+        field: name
+        regex: ^constructor$
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

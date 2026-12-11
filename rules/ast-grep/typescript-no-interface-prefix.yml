@@ -1,0 +1,37 @@
+id: typescript-no-interface-prefix
+language: typescript
+severity: warning
+message: Do not prefix an interface or a type with I. Name it for what it is, such as UserStore, and name the class that implements it for how it does it, such as SqlUserStore.
+rule:
+  any:
+    - kind: interface_declaration
+    - kind: type_alias_declaration
+  has:
+    field: name
+    regex: ^I[A-Z][a-z]
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-interface-prefix
+language: tsx
+severity: warning
+message: Do not prefix an interface or a type with I. Name it for what it is, such as UserStore, and name the class that implements it for how it does it, such as SqlUserStore.
+rule:
+  any:
+    - kind: interface_declaration
+    - kind: type_alias_declaration
+  has:
+    field: name
+    regex: ^I[A-Z][a-z]
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

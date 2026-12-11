@@ -1,0 +1,53 @@
+id: typescript-no-this-in-object-literals
+language: typescript
+severity: warning
+message: >-
+  A method in an object literal that uses this breaks when it is passed as a
+  callback. Close over a local variable instead, or make the object a class if
+  it holds injected dependencies.
+rule:
+  kind: this
+  inside:
+    stopBy:
+      any:
+        - kind: function_declaration
+        - kind: function_expression
+        - kind: class_body
+        - kind: method_definition
+    kind: method_definition
+    inside:
+      kind: object
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-this-in-object-literals
+language: tsx
+severity: warning
+message: >-
+  A method in an object literal that uses this breaks when it is passed as a
+  callback. Close over a local variable instead, or make the object a class if
+  it holds injected dependencies.
+rule:
+  kind: this
+  inside:
+    stopBy:
+      any:
+        - kind: function_declaration
+        - kind: function_expression
+        - kind: class_body
+        - kind: method_definition
+    kind: method_definition
+    inside:
+      kind: object
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

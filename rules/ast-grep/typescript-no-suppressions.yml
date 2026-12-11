@@ -1,0 +1,35 @@
+id: typescript-no-suppressions
+language: typescript
+severity: warning
+message: >-
+  Do not silence a type, lint, format or coverage check. Fix the code so the
+  check passes. If the check is wrong for the whole repo, change its config
+  and give the reason in the commit message.
+rule:
+  kind: comment
+  regex: ^/[/*]\s*(@ts-(ignore|expect-error|nocheck)|eslint-disable|oxlint-disable|biome-ignore|prettier-ignore|dprint-ignore|istanbul ignore|c8 ignore|v8 ignore)
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-suppressions
+language: tsx
+severity: warning
+message: >-
+  Do not silence a type, lint, format or coverage check. Fix the code so the
+  check passes. If the check is wrong for the whole repo, change its config
+  and give the reason in the commit message.
+rule:
+  kind: comment
+  regex: ^/[/*]\s*(@ts-(ignore|expect-error|nocheck)|eslint-disable|oxlint-disable|biome-ignore|prettier-ignore|dprint-ignore|istanbul ignore|c8 ignore|v8 ignore)
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

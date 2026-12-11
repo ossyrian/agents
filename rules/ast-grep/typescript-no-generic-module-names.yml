@@ -1,0 +1,51 @@
+id: typescript-no-generic-module-names
+language: typescript
+severity: warning
+message: This module name says nothing about its responsibility. Name the module for what its code does, and put the code beside the code it serves.
+rule:
+  kind: program
+files:
+  - "**/utils.ts"
+  - "**/utils/**/*.ts"
+  - "**/util.ts"
+  - "**/util/**/*.ts"
+  - "**/helpers.ts"
+  - "**/helpers/**/*.ts"
+  - "**/helper.ts"
+  - "**/common.ts"
+  - "**/common/**/*.ts"
+  - "**/misc.ts"
+  - "**/shared.ts"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-generic-module-names
+language: tsx
+severity: warning
+message: This module name says nothing about its responsibility. Name the module for what its code does, and put the code beside the code it serves.
+rule:
+  kind: program
+files:
+  - "**/utils.tsx"
+  - "**/utils/**/*.tsx"
+  - "**/util.tsx"
+  - "**/util/**/*.tsx"
+  - "**/helpers.tsx"
+  - "**/helpers/**/*.tsx"
+  - "**/helper.tsx"
+  - "**/common.tsx"
+  - "**/common/**/*.tsx"
+  - "**/misc.tsx"
+  - "**/shared.tsx"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

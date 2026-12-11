@@ -1,0 +1,73 @@
+id: typescript-type-over-interface
+language: typescript
+severity: warning
+message: >-
+  This interface only describes the shape of data. Declare it with type. Keep
+  interface for a contract with methods that a class implements, and for
+  declaration merging into a library's types.
+rule:
+  kind: interface_declaration
+  not:
+    any:
+      - has:
+          field: body
+          has:
+            any:
+              - kind: method_signature
+              - kind: call_signature
+              - kind: construct_signature
+              - kind: property_signature
+                has:
+                  field: type
+                  has:
+                    kind: function_type
+      - inside:
+          stopBy: end
+          any:
+            - kind: ambient_declaration
+            - kind: module
+            - kind: internal_module
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-type-over-interface
+language: tsx
+severity: warning
+message: >-
+  This interface only describes the shape of data. Declare it with type. Keep
+  interface for a contract with methods that a class implements, and for
+  declaration merging into a library's types.
+rule:
+  kind: interface_declaration
+  not:
+    any:
+      - has:
+          field: body
+          has:
+            any:
+              - kind: method_signature
+              - kind: call_signature
+              - kind: construct_signature
+              - kind: property_signature
+                has:
+                  field: type
+                  has:
+                    kind: function_type
+      - inside:
+          stopBy: end
+          any:
+            - kind: ambient_declaration
+            - kind: module
+            - kind: internal_module
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

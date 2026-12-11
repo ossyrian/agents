@@ -1,0 +1,53 @@
+id: typescript-no-environment-name-branching
+language: typescript
+severity: warning
+message: Do not branch on the name of the environment. Add a setting for the behavior that differs, and branch on that setting.
+rule:
+  kind: binary_expression
+  has:
+    field: operator
+    regex: ^(===|!==|==|!=)$
+  all:
+    - has:
+        kind: string
+        regex: ^["'](prod|production|staging|stage|preprod|dev|development|local|qa|test)["']$
+    - has:
+        any:
+          - kind: identifier
+          - kind: member_expression
+          - kind: subscript_expression
+        regex: (?i)env|stage|deploy|mode
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-environment-name-branching
+language: tsx
+severity: warning
+message: Do not branch on the name of the environment. Add a setting for the behavior that differs, and branch on that setting.
+rule:
+  kind: binary_expression
+  has:
+    field: operator
+    regex: ^(===|!==|==|!=)$
+  all:
+    - has:
+        kind: string
+        regex: ^["'](prod|production|staging|stage|preprod|dev|development|local|qa|test)["']$
+    - has:
+        any:
+          - kind: identifier
+          - kind: member_expression
+          - kind: subscript_expression
+        regex: (?i)env|stage|deploy|mode
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

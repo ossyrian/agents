@@ -1,0 +1,59 @@
+id: typescript-no-hand-rolled-retry
+language: typescript
+severity: warning
+message: Do not write a retry loop. Use a retry library such as p-retry, or the retries of the client that makes the call.
+rule:
+  any:
+    - kind: for_statement
+    - kind: while_statement
+    - kind: do_statement
+  all:
+    - has:
+        stopBy: end
+        kind: try_statement
+    - has:
+        stopBy: end
+        any:
+          - pattern: setTimeout($$$)
+          - pattern: sleep($$$)
+          - pattern: delay($$$)
+          - pattern: wait($$$)
+          - pattern: $M.sleep($$$)
+          - pattern: $M.delay($$$)
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-hand-rolled-retry
+language: tsx
+severity: warning
+message: Do not write a retry loop. Use a retry library such as p-retry, or the retries of the client that makes the call.
+rule:
+  any:
+    - kind: for_statement
+    - kind: while_statement
+    - kind: do_statement
+  all:
+    - has:
+        stopBy: end
+        kind: try_statement
+    - has:
+        stopBy: end
+        any:
+          - pattern: setTimeout($$$)
+          - pattern: sleep($$$)
+          - pattern: delay($$$)
+          - pattern: wait($$$)
+          - pattern: $M.sleep($$$)
+          - pattern: $M.delay($$$)
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

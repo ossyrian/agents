@@ -1,0 +1,39 @@
+id: typescript-no-barrel-files
+language: typescript
+severity: warning
+message: >-
+  Do not re-export from another module. Import each name from the module that
+  defines it, so a reader can find the code and a bundler can drop what is
+  unused. A package's published entry point is the exception.
+rule:
+  kind: export_statement
+  has:
+    field: source
+    regex: .
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-barrel-files
+language: tsx
+severity: warning
+message: >-
+  Do not re-export from another module. Import each name from the module that
+  defines it, so a reader can find the code and a bundler can drop what is
+  unused. A package's published entry point is the exception.
+rule:
+  kind: export_statement
+  has:
+    field: source
+    regex: .
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

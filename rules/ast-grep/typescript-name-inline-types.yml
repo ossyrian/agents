@@ -1,0 +1,69 @@
+id: typescript-name-inline-types
+language: typescript
+severity: warning
+message: >-
+  This inline object type has three or more properties, or a nested object.
+  Give it a name with a type declaration, such as CreateUserParams, and use the
+  name here.
+rule:
+  kind: object_type
+  inside:
+    kind: type_annotation
+  not:
+    inside:
+      stopBy: end
+      kind: object_type
+  any:
+    - has:
+        any:
+          - kind: property_signature
+          - kind: method_signature
+        nthChild: 3
+    - has:
+        kind: property_signature
+        has:
+          field: type
+          has:
+            kind: object_type
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-name-inline-types
+language: tsx
+severity: warning
+message: >-
+  This inline object type has three or more properties, or a nested object.
+  Give it a name with a type declaration, such as CreateUserParams, and use the
+  name here.
+rule:
+  kind: object_type
+  inside:
+    kind: type_annotation
+  not:
+    inside:
+      stopBy: end
+      kind: object_type
+  any:
+    - has:
+        any:
+          - kind: property_signature
+          - kind: method_signature
+        nthChild: 3
+    - has:
+        kind: property_signature
+        has:
+          field: type
+          has:
+            kind: object_type
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

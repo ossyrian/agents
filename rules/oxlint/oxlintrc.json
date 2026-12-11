@@ -2,6 +2,8 @@
 // project's own settings, so a rule that the project turns off stays off.
 // The restriction category is left out: it bans language features one rule at
 // a time, so its rules are turned on by name below.
+// Each rule is checked once. Where an ast-grep rule in ../ast-grep states the
+// writing-typescript rule more exactly, the oxlint rule is off.
 {
   "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "vitest"],
   "categories": {
@@ -17,15 +19,25 @@
     "typescript/no-explicit-any": "warn",
     "typescript/no-non-null-assertion": "warn",
     "typescript/explicit-module-boundary-types": "warn",
-    "typescript/consistent-type-definitions": ["warn", "type"],
-    "eslint/func-style": ["warn", "declaration"],
-    "eslint/no-param-reassign": "warn",
-    "eslint/no-empty": "warn",
-    "node/no-process-env": "warn",
     "import/no-default-export": "warn",
-    "oxc/no-barrel-file": "warn",
+    "eslint/no-empty": ["warn", { "allowEmptyCatch": true }], // typescript-no-swallowed-errors checks catch
+    "typescript/prefer-readonly-parameter-types": [
+      "warn",
+      { "allow": [{ "from": "lib", "name": ["ReadonlyMap", "ReadonlySet"] }] } // their methods make them look mutable
+    ],
 
-    // They ban a core feature, or contradict a rule above.
+    // An ast-grep rule checks this as writing-typescript states it.
+    "eslint/func-style": "off", // typescript-function-declarations: top level only, typed const allowed
+    "typescript/consistent-type-definitions": "off", // typescript-type-over-interface: interface for class contracts
+    "eslint/max-params": "off", // typescript-params-object: three parameters, or an optional one
+    "eslint/no-param-reassign": "off", // typescript-no-rebinding: allows accumulating in a loop
+    "node/no-process-env": "off", // typescript-env-only-in-config: also import.meta.env, Deno.env and Bun.env
+    "eslint/no-inline-comments": "off", // typescript-no-code-comments
+    "typescript/ban-ts-comment": "off", // typescript-no-suppressions: every kind of suppression
+    "unicorn/no-array-sort": "off", // typescript-use-to-sorted: also reverse and splice
+    "unicorn/no-array-reverse": "off", // typescript-use-to-sorted
+
+    // They ban a core feature, or contradict a rule above or the skill.
     "eslint/no-ternary": "off",
     "eslint/one-var": "off",
     "eslint/no-continue": "off",
@@ -37,6 +49,7 @@
     "import/group-exports": "off",
     "import/exports-last": "off",
     "unicorn/no-null": "off", // null marks an absent value
+    "typescript/parameter-properties": "off", // classes.md injects through private readonly parameters
 
     // The formatter owns layout, and the repo owns import order.
     "eslint/sort-imports": "off",
@@ -49,9 +62,29 @@
     "eslint/require-await": "off", // typescript/require-await uses types
     "unicorn/no-nested-ternary": "off", // eslint/no-nested-ternary allows no nesting at all
     "unicorn/no-negated-condition": "off", // eslint/no-negated-condition
+    "oxc/no-barrel-file": "off", // typescript-no-barrel-files flags every re-export
+    "import/no-anonymous-default-export": "off", // import/no-default-export
+    "unicorn/no-anonymous-default-export": "off", // import/no-default-export
 
     // No signal at this volume.
     "eslint/id-length": "off", // flags i, x and other conventional short names
     "eslint/no-magic-numbers": "off" // flags every literal, including 0, 1 and HTTP codes
-  }
+  },
+  "overrides": [
+    {
+      // Frameworks and tools that load a default export.
+      "files": [
+        "**/*.config.{ts,mts,cts}",
+        "**/pages/**",
+        "**/app/**/{page,layout,loading,error,global-error,not-found,template,default}.{ts,tsx}",
+        "**/*.stories.{ts,tsx}"
+      ],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // A test's functions are not a module's API.
+      "files": ["**/*.{test,spec}.{ts,tsx,mts,cts}"],
+      "rules": { "typescript/explicit-module-boundary-types": "off" }
+    }
+  ]
 }

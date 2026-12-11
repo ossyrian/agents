@@ -1,0 +1,81 @@
+id: typescript-no-code-comments
+language: typescript
+severity: warning
+message: >-
+  Code comments are banned. Make names and structure explain the code, and put
+  the reasoning in the commit message. If the comment warns against a mistake,
+  turn it into a type, a lint rule or an API that makes the mistake impossible.
+  A /** doc comment */ on a declaration outside a function body is allowed, and
+  so are a triple-slash directive, a pragma such as // @vitest-environment, a
+  bundler hint such as /* @__PURE__ */, and a license header ("// SPDX-..." or
+  "// Copyright ..."). typescript-no-suppressions reports suppression comments.
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: ^///\s*<
+      - regex: ^/[/*]\*?\s*@(jsx|jsxImportSource|jsxRuntime|jsxFrag|vitest-environment|jest-environment)\b
+      - regex: ^/[/*]\s*(SPDX-|Copyright\b)
+      - regex: ^/\*\s*(@__PURE__|#__PURE__|@__NO_SIDE_EFFECTS__|webpack[A-Z]|@vite-ignore|turbopackIgnore)
+      - regex: ^/[/*]\s*(@ts-|eslint-|oxlint-|biome-ignore|prettier-ignore|dprint-ignore|istanbul |c8 |v8 )
+      - all:
+          - regex: ^/\*\*
+          - not:
+              inside:
+                stopBy: end
+                kind: statement_block
+                inside:
+                  any:
+                    - kind: function_declaration
+                    - kind: function_expression
+                    - kind: arrow_function
+                    - kind: method_definition
+                    - kind: generator_function_declaration
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-code-comments
+language: tsx
+severity: warning
+message: >-
+  Code comments are banned. Make names and structure explain the code, and put
+  the reasoning in the commit message. If the comment warns against a mistake,
+  turn it into a type, a lint rule or an API that makes the mistake impossible.
+  A /** doc comment */ on a declaration outside a function body is allowed, and
+  so are a triple-slash directive, a pragma such as // @vitest-environment, a
+  bundler hint such as /* @__PURE__ */, and a license header ("// SPDX-..." or
+  "// Copyright ..."). typescript-no-suppressions reports suppression comments.
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: ^///\s*<
+      - regex: ^/[/*]\*?\s*@(jsx|jsxImportSource|jsxRuntime|jsxFrag|vitest-environment|jest-environment)\b
+      - regex: ^/[/*]\s*(SPDX-|Copyright\b)
+      - regex: ^/\*\s*(@__PURE__|#__PURE__|@__NO_SIDE_EFFECTS__|webpack[A-Z]|@vite-ignore|turbopackIgnore)
+      - regex: ^/[/*]\s*(@ts-|eslint-|oxlint-|biome-ignore|prettier-ignore|dprint-ignore|istanbul |c8 |v8 )
+      - all:
+          - regex: ^/\*\*
+          - not:
+              inside:
+                stopBy: end
+                kind: statement_block
+                inside:
+                  any:
+                    - kind: function_declaration
+                    - kind: function_expression
+                    - kind: arrow_function
+                    - kind: method_definition
+                    - kind: generator_function_declaration
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

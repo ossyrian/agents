@@ -1,0 +1,43 @@
+id: typescript-no-scratch-files
+language: typescript
+severity: warning
+message: This looks like a scratch file. Put a probe in a test, in a git-ignored directory, or delete it.
+rule:
+  kind: program
+files:
+  - "**/tmp.ts"
+  - "**/temp.ts"
+  - "**/scratch.ts"
+  - "**/scratch-*.ts"
+  - "**/scratch_*.ts"
+  - "**/test.ts"
+  - "**/foo.ts"
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-no-scratch-files
+language: tsx
+severity: warning
+message: This looks like a scratch file. Put a probe in a test, in a git-ignored directory, or delete it.
+rule:
+  kind: program
+files:
+  - "**/tmp.tsx"
+  - "**/temp.tsx"
+  - "**/scratch.tsx"
+  - "**/scratch-*.tsx"
+  - "**/scratch_*.tsx"
+  - "**/test.tsx"
+  - "**/foo.tsx"
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

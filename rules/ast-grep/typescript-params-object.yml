@@ -1,0 +1,101 @@
+id: typescript-params-object
+language: typescript
+severity: warning
+message: >-
+  This function takes three or more parameters, or an optional one. Take one
+  FooParams object instead, with the optional fields marked ?, and destructure
+  it in the body.
+rule:
+  kind: formal_parameters
+  inside:
+    any:
+      - kind: function_declaration
+      - kind: method_definition
+        not:
+          has:
+            field: name
+            regex: ^constructor$
+      - kind: arrow_function
+        inside:
+          kind: variable_declarator
+          inside:
+            kind: lexical_declaration
+            inside:
+              any:
+                - kind: program
+                - kind: export_statement
+  any:
+    - has:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+        nthChild: 3
+        not:
+          has:
+            field: pattern
+            kind: rest_pattern
+    - has:
+        kind: optional_parameter
+    - has:
+        kind: required_parameter
+        has:
+          field: value
+          regex: .
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-params-object
+language: tsx
+severity: warning
+message: >-
+  This function takes three or more parameters, or an optional one. Take one
+  FooParams object instead, with the optional fields marked ?, and destructure
+  it in the body.
+rule:
+  kind: formal_parameters
+  inside:
+    any:
+      - kind: function_declaration
+      - kind: method_definition
+        not:
+          has:
+            field: name
+            regex: ^constructor$
+      - kind: arrow_function
+        inside:
+          kind: variable_declarator
+          inside:
+            kind: lexical_declaration
+            inside:
+              any:
+                - kind: program
+                - kind: export_statement
+  any:
+    - has:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+        nthChild: 3
+        not:
+          has:
+            field: pattern
+            kind: rest_pattern
+    - has:
+        kind: optional_parameter
+    - has:
+        kind: required_parameter
+        has:
+          field: value
+          regex: .
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

@@ -1,0 +1,65 @@
+id: typescript-null-for-absent
+language: typescript
+severity: warning
+message: >-
+  Return null for a value that is absent. undefined means a value that was
+  never set. Convert at the boundary with ?? null.
+rule:
+  kind: union_type
+  has:
+    kind: literal_type
+    has:
+      kind: undefined
+  not:
+    inside:
+      kind: union_type
+  inside:
+    kind: type_annotation
+    inside:
+      any:
+        - kind: function_declaration
+        - kind: method_definition
+        - kind: arrow_function
+        - kind: function_expression
+        - kind: function_signature
+        - kind: method_signature
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-null-for-absent
+language: tsx
+severity: warning
+message: >-
+  Return null for a value that is absent. undefined means a value that was
+  never set. Convert at the boundary with ?? null.
+rule:
+  kind: union_type
+  has:
+    kind: literal_type
+    has:
+      kind: undefined
+  not:
+    inside:
+      kind: union_type
+  inside:
+    kind: type_annotation
+    inside:
+      any:
+        - kind: function_declaration
+        - kind: method_definition
+        - kind: arrow_function
+        - kind: function_expression
+        - kind: function_signature
+        - kind: method_signature
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

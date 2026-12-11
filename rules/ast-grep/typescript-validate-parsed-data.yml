@@ -1,0 +1,69 @@
+id: typescript-validate-parsed-data
+language: typescript
+severity: warning
+message: >-
+  An assertion on parsed data trusts input that TypeScript has not checked.
+  Type the parsed value as unknown, and validate it with a schema, such as zod,
+  or a type guard.
+utils:
+  parsed:
+    any:
+      - pattern: JSON.parse($$$)
+      - pattern: $R.json()
+      - pattern: await $R.json()
+      - kind: parenthesized_expression
+        has:
+          any:
+            - pattern: JSON.parse($$$)
+            - pattern: await $R.json()
+rule:
+  kind: as_expression
+  has:
+    nthChild: 1
+    matches: parsed
+  not:
+    has:
+      nthChild: 2
+      regex: ^(const|unknown)$
+ignores:
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-validate-parsed-data
+language: tsx
+severity: warning
+message: >-
+  An assertion on parsed data trusts input that TypeScript has not checked.
+  Type the parsed value as unknown, and validate it with a schema, such as zod,
+  or a type guard.
+utils:
+  parsed:
+    any:
+      - pattern: JSON.parse($$$)
+      - pattern: $R.json()
+      - pattern: await $R.json()
+      - kind: parenthesized_expression
+        has:
+          any:
+            - pattern: JSON.parse($$$)
+            - pattern: await $R.json()
+rule:
+  kind: as_expression
+  has:
+    nthChild: 1
+    matches: parsed
+  not:
+    has:
+      nthChild: 2
+      regex: ^(const|unknown)$
+ignores:
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"

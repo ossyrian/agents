@@ -1,0 +1,63 @@
+id: typescript-env-only-in-config
+language: typescript
+severity: warning
+message: >-
+  Read environment variables only in the config module, once, at startup.
+  Validate them there, and pass the typed config in everywhere else.
+rule:
+  any:
+    - pattern: process.env
+    - pattern: import.meta.env
+    - pattern: Deno.env
+    - pattern: Bun.env
+  not:
+    inside:
+      any:
+        - pattern: process.env
+        - pattern: import.meta.env
+ignores:
+  - "**/config.ts"
+  - "**/config/**"
+  - "**/*.config.ts"
+  - "**/*.config.mts"
+  - "**/*.config.cts"
+  - "**/env.ts"
+  - "**/settings.ts"
+  - "**/settings/**"
+  - "**/*.d.ts"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.ts"
+  - "**/*.generated.ts"
+  - "**/*.gen.ts"
+---
+id: typescript-env-only-in-config
+language: tsx
+severity: warning
+message: >-
+  Read environment variables only in the config module, once, at startup.
+  Validate them there, and pass the typed config in everywhere else.
+rule:
+  any:
+    - pattern: process.env
+    - pattern: import.meta.env
+    - pattern: Deno.env
+    - pattern: Bun.env
+  not:
+    inside:
+      any:
+        - pattern: process.env
+        - pattern: import.meta.env
+ignores:
+  - "**/config.tsx"
+  - "**/config/**"
+  - "**/*.config.tsx"
+  - "**/env.tsx"
+  - "**/settings.tsx"
+  - "**/settings/**"
+  - "**/*.d.tsx"
+  - "**/generated/**"
+  - "**/__generated__/**"
+  - "**/generated.tsx"
+  - "**/*.generated.tsx"
+  - "**/*.gen.tsx"
