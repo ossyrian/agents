@@ -6,10 +6,12 @@ usage() {
 	cat >&2 <<'EOF'
 usage:
   arena setup <task> [repo] < request    save the request, make the build worktrees, print the repo
+  arena clarify <repo> <task> < text     append a clarification from the user, word for word
   arena message <repo> <task>            print the text to send each builder
   arena checks <repo> <task> <n>...      make a check worktree for each version
   arena verify <repo> <task> <n>...      fail unless each version has complete evidence for each criterion
   arena finish <repo> <task> <n>         rename version n's branch to prototype/<task>
+  arena push <repo> <task>               scan the arena branches for secrets, then push them
   arena cleanup <repo> <task>            remove the worktrees, keep every branch
 EOF
 	exit 2
@@ -41,10 +43,28 @@ cmd_setup() {
 	mkdir -p "$dir"
 	grep -qxF '.arena/' "$repo/.git/info/exclude" 2>/dev/null || echo '.arena/' >>"$repo/.git/info/exclude"
 	printf '%s\n' "$request" >"$dir/request.md"
+	# Base the worktrees on the remote default branch. A local main is often stale.
+	local base=HEAD
+	if git -C "$repo" remote get-url origin >/dev/null 2>&1; then
+		git -C "$repo" fetch -q origin || die "git fetch origin failed in $repo"
+		git -C "$repo" remote set-head -q origin --auto 2>/dev/null || true
+		base=$(git -C "$repo" rev-parse -q --verify refs/remotes/origin/HEAD) || die "origin has no default branch; run git remote set-head origin <branch>"
+	fi
 	for n in $(seq 1 "$builders"); do
-		git -C "$repo" worktree add -q -b "arena/$task/$n" "$dir/build-$n"
+		git -C "$repo" worktree add -q -b "arena/$task/$n" "$dir/build-$n" "$base"
 	done
 	echo "$repo"
+}
+
+cmd_clarify() {
+	local dir text
+	dir=$(arena_dir "$1" "$2")
+	[[ -s $dir/request.md ]] || die "no request at $dir/request.md; run arena setup first"
+	[[ -t 0 ]] && die "pipe the user's clarification, word for word, on stdin"
+	text=$(cat)
+	[[ -n $text ]] || die "the clarification on stdin was empty"
+	grep -qxF 'Clarifications from the requester:' "$dir/request.md" || printf '\nClarifications from the requester:\n' >>"$dir/request.md"
+	printf -- '- %s\n' "$text" >>"$dir/request.md"
 }
 
 cmd_message() {
@@ -53,6 +73,11 @@ cmd_message() {
 	[[ -s $dir/request.md ]] || die "no request at $dir/request.md; run arena setup first"
 	cat "$dir/request.md"
 	cat <<'EOF'
+
+Rules for this session:
+- Stay inside this directory and the repo history. Do not read other files under .arena/ or any effort log.
+- Your session may be killed without warning. Commit work in progress often.
+- Run every test command with a timeout.
 
 Build a working prototype for the request above in this directory. The part that answers the request must run. Fake or stub the rest, and list what you faked. Commit your work.
 
@@ -117,6 +142,18 @@ cmd_finish() {
 	echo "prototype/$2 in $(arena_dir "$1" "$2")/build-$3"
 }
 
+# Refuses when any commit on an arena branch adds text that looks like a credential.
+cmd_push() {
+	local repo=$1 task=$2 base branches hits
+	base=$(git -C "$repo" rev-parse -q --verify refs/remotes/origin/HEAD) || die "origin has no default branch"
+	branches=$(git -C "$repo" for-each-ref --format='%(refname:short)' "refs/heads/arena/$task/" "refs/heads/prototype/$task")
+	[[ -n $branches ]] || die "no arena branches for $task"
+	hits=$(for b in $branches; do git -C "$repo" log -p "$base..$b"; done |
+		grep -E '^\+' | grep -oE '(^|[^A-Za-z0-9])(sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' | sort -u) || true
+	[[ -z $hits ]] || die "possible secrets in the arena branches, not pushed: $(echo "$hits" | cut -c1-12 | tr '\n' ' ')"
+	for b in $branches; do git -C "$repo" push -q origin "$b:refs/heads/$b" || die "push of $b failed"; echo "pushed $b"; done
+}
+
 # Branches stay: an ERD cites the losing versions and the check code as alternatives
 # and evidence.
 cmd_cleanup() {
@@ -135,7 +172,9 @@ command=$1
 shift
 case $command in
 setup) (($# >= 1)) || usage; cmd_setup "$@" ;;
+clarify) (($# == 2)) || usage; cmd_clarify "$@" ;;
 message) (($# == 2)) || usage; cmd_message "$@" ;;
+push) (($# == 2)) || usage; cmd_push "$@" ;;
 checks) (($# >= 3)) || usage; cmd_checks "$@" ;;
 verify) (($# >= 3)) || usage; cmd_verify "$@" ;;
 finish) (($# == 3)) || usage; cmd_finish "$@" ;;
