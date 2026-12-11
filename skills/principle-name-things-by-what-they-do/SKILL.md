@@ -1,6 +1,6 @@
 ---
 name: principle-name-things-by-what-they-do
-description: Use when you name a function, class, variable, module or file. Name the domain action or thing, not the mechanism, and match sibling file names.
+description: Apply when you name a function, class, variable, module or file. Use the domain word for what it does or is, not the mechanism, and match sibling file names.
 ---
 
 # Name things by what they do
@@ -17,9 +17,9 @@ the docstring of the class already says "store", "facade" or "envelope", use tha
 | `TokenManager` (acquires, refreshes)                       | `TokenProvider`          |
 | `WorkItemHandler` (fetches from a helpdesk API)            | `HelpdeskWorkItemSource` |
 
-**Give a variable one meaning.** A short name is fine when its scope says what it holds:
-`o` in `for o in orders`. Name it fully when a reader could mistake it, and never let
-one name hold two things.
+**Match the length of a variable name to its scope.** A short name is fine when its
+scope says what it holds: `o` in `for o in orders`. Name it fully when a reader could
+mistake it. For one name with two values, see `principle-make-code-easy-to-follow`.
 
 ## Files
 

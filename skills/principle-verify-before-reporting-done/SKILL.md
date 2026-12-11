@@ -1,6 +1,6 @@
 ---
 name: principle-verify-before-reporting-done
-description: Use before you report done, a result or a finding, when you review a change, and before you pass on the verdict of a subagent. Check the real thing after your last edit, check that the approach is right and not only correct, and label what you did not check.
+description: Apply before you report a task done, a result or a finding, when you review a change, and before you pass on the verdict of a subagent. Check the real thing after your last edit, and label what you did not check.
 ---
 
 # Verify before you report done
@@ -22,7 +22,7 @@ use `test-driven-development`.
 ## Review the approach
 
 A correct diff can take the wrong approach. Review with the questions in
-`principle-follow-existing-patterns` and `principle-pick-the-kind-of-change`. Ask
+`principle-follow-existing-patterns` and `principle-redesign-for-new-requirements`. Ask
 whether a smaller fix exists in config, a caller, or a deletion.
 
 The verdict of a subagent is a self-report. If a subagent reviewed the change, read the

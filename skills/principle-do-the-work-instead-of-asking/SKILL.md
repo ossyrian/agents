@@ -1,6 +1,6 @@
 ---
 name: principle-do-the-work-instead-of-asking
-description: Use when you are about to ask the user "should I do X?", when the right change is bigger than the task, when you take a faster path than the right one, and when you work with nobody to ask. Do reversible work, then present it with your assumptions and their cost.
+description: Apply when you are about to ask the user a question, such as "should I do X?". Read what you can, do reversible work and present it with your assumptions, confirm only irreversible actions, and ask only about product direction.
 ---
 
 # Do the work instead of asking
@@ -18,20 +18,13 @@ one.
 - **When you must assume, take the choice that is easiest to undo.** Write your
   assumption in the PR or report.
 - **Do the right change when it is bigger than the task,** such as a rework instead of a
-  patch. Put it in its own commit, so the user can drop it.
+  patch. Put it in its own commit, so the user can drop it. If you take the faster path
+  instead, name it and its cost, as in `principle-redesign-for-new-requirements`.
 - **Ask about product direction.** Code cannot tell you what the product must do.
   Product direction comes from the user. Keep working on what does not depend on the
   answer.
 
-## Say when you take the faster path
-
-Sometimes the faster change is the right one: an incident, a deadline, a throwaway
-script, or a rework that costs more than it saves. Say in one line of your report what
-you chose and what it costs later. For example: "This adds a fourth guard instead of
-fixing the timeout model. It is faster now. The model still needs the rework." This rule
-applies to every kind of change, not only code.
-
 ## Self-check
 
 - [ ] I asked no question that I could answer by reading.
-- [ ] My report names each assumption, and each faster path with its cost.
+- [ ] My report names each assumption.

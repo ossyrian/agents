@@ -1,6 +1,6 @@
 ---
 name: principle-read-history-and-tickets-first
-description: Use before a change that is not trivial, and whenever a ticket ID appears in the request, a branch, a commit or a PR. Read the commit history, PRs and tickets to learn what the owners chose, rejected and plan, and check that what you build on is not being retired.
+description: Apply before a change that is not trivial, and when a ticket ID appears in the request, a branch, a commit or a PR. Read the commit history, PRs and tickets to learn what the owners chose, rejected and plan, and check that what you build on is not being retired.
 ---
 
 # Read the history and tickets first

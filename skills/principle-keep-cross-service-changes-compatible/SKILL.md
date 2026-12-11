@@ -1,6 +1,6 @@
 ---
 name: principle-keep-cross-service-changes-compatible
-description: "Use when you change anything another service reads: an API response, a queue message, an event or stored JSON. Make the change safe whichever side deploys first."
+description: "Apply when you change anything another service reads: an API response, a queue message, an event or stored JSON. Make the change safe whichever side deploys first."
 ---
 
 # Keep cross-service changes compatible

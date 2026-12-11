@@ -1,6 +1,6 @@
 ---
 name: principle-test-the-assumption-behind-failed-fixes
-description: Use when two or more fixes that make the same assumption have failed the same check. Write the assumption down and test it before you write another fix that depends on it.
+description: Apply when two or more fixes that share an assumption have failed the same check. Write the assumption down and test it before you write another fix.
 ---
 
 # Test the assumption behind failed fixes
