@@ -1,7 +1,6 @@
 ---
 name: principle-test-the-assumption-behind-failed-fixes
 description: Use when two or more fixes that make the same assumption have failed the same check. Write the assumption down and test it before you write another fix that depends on it.
-user-invocable: false
 ---
 
 # Test the assumption behind failed fixes

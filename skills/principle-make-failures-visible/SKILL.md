@@ -1,7 +1,6 @@
 ---
 name: principle-make-failures-visible
 description: Use when you write a catch, fallback, retry or error log, or report how a batch went. Make every failure visible with the ids that find it, and never report "did nothing" as success.
-user-invocable: false
 ---
 
 # Make failures visible

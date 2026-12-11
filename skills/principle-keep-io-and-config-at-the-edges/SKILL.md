@@ -1,7 +1,6 @@
 ---
 name: principle-keep-io-and-config-at-the-edges
 description: Use when you write code that reads config, environment variables, requests, files or external APIs, or that fetches, decides and stores. Parse and validate data where it enters, keep decisions in functions without I/O, and read config once at the edge.
-user-invocable: false
 ---
 
 # Keep I/O and config at the edges

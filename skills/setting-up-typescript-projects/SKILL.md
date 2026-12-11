@@ -1,7 +1,6 @@
 ---
 name: setting-up-typescript-projects
 description: Adds TypeScript to a new Node project with a tsconfig that extends the @tsconfig/node base for the Node version in use, type checking with tsc, and native type stripping (or tsx on Node older than 24). Use when you create a new TypeScript project. Run it after setting-up-node-projects.
-user-invocable: false
 ---
 
 # Setting Up TypeScript Projects

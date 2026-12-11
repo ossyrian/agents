@@ -1,7 +1,6 @@
 ---
 name: writing-commit-messages
 description: Guides how to write git commit messages in the conventional commits format. Use whenever you write or amend a commit message. The subject line is terse and conventional, and the body holds the reasoning and context that an agent would otherwise put in code comments.
-user-invocable: false
 ---
 
 # Writing Commit Messages

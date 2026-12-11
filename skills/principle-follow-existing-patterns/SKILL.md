@@ -1,7 +1,6 @@
 ---
 name: principle-follow-existing-patterns
 description: Use before you write a change that has siblings, before you write a helper, constant or enum, and when a change needs a workaround or is the Nth patch of one kind. Find how siblings do the job and follow it, reuse existing helpers, and say so when the pattern itself is flawed.
-user-invocable: false
 ---
 
 # Follow existing patterns

@@ -1,7 +1,6 @@
 ---
 name: principle-do-the-work-instead-of-asking
 description: Use when you are about to ask the user "should I do X?", when the right change is bigger than the task, when you take a faster path than the right one, and when you work with nobody to ask. Do reversible work, then present it with your assumptions and their cost.
-user-invocable: false
 ---
 
 # Do the work instead of asking

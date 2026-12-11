@@ -1,7 +1,6 @@
 ---
 name: setting-up-python-projects
 description: Sets up a new Python project with uv, a src layout, Ruff for formatting and linting, ty for type checking, ast-grep for project rules, pre-commit hooks and pytest. Use when you create a new Python project or package from scratch.
-user-invocable: false
 ---
 
 # Setting Up Python Projects

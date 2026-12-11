@@ -1,7 +1,6 @@
 ---
 name: writing-typescript
 description: TypeScript best practices. Use when you read, write or review a .ts or .tsx file.
-user-invocable: false
 ---
 
 # Writing TypeScript

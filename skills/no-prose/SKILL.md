@@ -1,6 +1,6 @@
 ---
 name: no-prose
-description: Audit the prose that agents read in a repo, such as AGENTS.md, CLAUDE.md, rules, skills and docs. Turn rules that a tool can check into checks, delete prose that adds nothing, and keep only prose that wins a blinded ablation. Use for /no-prose.
+description: Audit the prose that agents read in a repo, such as AGENTS.md, CLAUDE.md, rules, skills and docs. Turn rules that a tool can check into checks, delete prose that adds nothing, and keep only prose that wins a blinded ablation.
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,8 @@ The scope is the repo root, or the files and directories that the user names.
 ## 1. Inventory and classify
 
 1. List each file in scope that agents read as prose: `AGENTS.md`, `CLAUDE.md`,
-   `.cursor/rules/**`, `.claude/**`, skill directories, and architecture or spec docs.
+   `.pi/SYSTEM.md`, `.pi/APPEND_SYSTEM.md`, skill directories such as `.pi/skills/**`
+   and `.agents/skills/**`, and architecture or spec docs.
 2. When you audit more than one file, record the byte size of each file and the total,
    before and after your edits.
 3. Classify each claim, not each file:
@@ -33,8 +34,8 @@ The scope is the repo root, or the files and directories that the user names.
 3. Keep each operational, security or policy rule until a real check enforces it and
    passes. Do not delete it because of a check that you only sketched.
 4. Cut always-on files such as `AGENTS.md` and `CLAUDE.md` down to the short judgment
-   rules that apply to every task. Move task-specific judgment to skills or path-scoped
-   rules that load on demand.
+   rules that apply to every task. Move task-specific judgment to skills, which load on
+   demand.
 
 Stop here and reply briefly when no prose survives, or when you reviewed one short file
 and only short guardrails survive. If the user asked only for an audit, end with one

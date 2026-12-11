@@ -1,7 +1,6 @@
 ---
 name: principle-pick-the-kind-of-change
 description: Use before you write, review or ship a change to code, tests, docs, skills or prompts, and before you add a guard, special case, file, layer, section or test. Pick the kind of change (add, extend, rework, remove, fix elsewhere or config), with the from-scratch design in mind.
-user-invocable: false
 ---
 
 # Pick the kind of change

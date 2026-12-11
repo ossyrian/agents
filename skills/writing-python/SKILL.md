@@ -1,7 +1,6 @@
 ---
 name: writing-python
 description: Python best practices. Use when you read, write or review a .py file.
-user-invocable: false
 ---
 
 # Writing Python

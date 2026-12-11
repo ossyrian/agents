@@ -1,7 +1,6 @@
 ---
 name: principle-make-code-easy-to-follow
 description: Use when you write or review code that is hard to follow, gives a name a second value, nests branches or ternaries, or adds a helper or wrapper. Cut the layers between a question and its answer, and the state that a reader must hold in their head.
-user-invocable: false
 ---
 
 # Make code easy to follow

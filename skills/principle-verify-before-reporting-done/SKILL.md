@@ -1,7 +1,6 @@
 ---
 name: principle-verify-before-reporting-done
 description: Use before you report done, a result or a finding, when you review a change, and before you pass on the verdict of a subagent. Check the real thing after your last edit, check that the approach is right and not only correct, and label what you did not check.
-user-invocable: false
 ---
 
 # Verify before you report done

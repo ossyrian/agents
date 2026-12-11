@@ -1,7 +1,6 @@
 ---
 name: setting-up-node-projects
 description: Sets up a new JavaScript project on Node with pnpm, an .nvmrc, Biome and vitest, and a smoke test. Use when you create a new Node or JavaScript project or package from scratch.
-user-invocable: false
 ---
 
 # Setting Up Node Projects

@@ -1,7 +1,6 @@
 ---
 name: test-driven-development
 description: Guides test-driven development for every code change that alters behavior. Use when writing, changing, fixing or deleting code, or when writing, editing or removing tests. Covers the red-green loop, what makes a test worth having, editing existing tests before adding new ones, and table-driven tests.
-user-invocable: false
 ---
 
 # Test-Driven Development

@@ -1,7 +1,6 @@
 ---
 name: principle-fix-the-cause-not-the-symptom
 description: Use when you debug, or when a fix seems to need a new guard. Trace the symptom to the first place the system went wrong, which may be config, data or a caller, and fix it there. A guard is a fix only when the state it handles is legitimate.
-user-invocable: false
 ---
 
 # Fix the cause, not the symptom

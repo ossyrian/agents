@@ -1,7 +1,6 @@
 ---
 name: principle-name-things-by-what-they-do
 description: Use when you name a function, class, variable, module or file. Name the domain action or thing, not the mechanism, and match sibling file names.
-user-invocable: false
 ---
 
 # Name things by what they do

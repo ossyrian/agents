@@ -1,7 +1,6 @@
 ---
 name: writing-go
 description: Go best practices. Use when you read, write or review a .go file.
-user-invocable: false
 ---
 
 # Writing Go

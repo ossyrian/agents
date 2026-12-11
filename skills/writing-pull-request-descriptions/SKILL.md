@@ -1,7 +1,6 @@
 ---
 name: writing-pull-request-descriptions
 description: Use when you write or review a pull request description. It sets a template with a short visible part for the human reviewer and a collapsed details block for the long text.
-user-invocable: false
 ---
 
 # Writing Pull Request Descriptions

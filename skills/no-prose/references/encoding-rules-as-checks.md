@@ -39,6 +39,6 @@ passes.
 
 Keep the prose, and make it work:
 
-- Put it where the agent reads it at the right time. Use a skill or a path-scoped rule,
-  not an always-on root file, unless the rule applies to every task.
+- Put it where the agent reads it at the right time. Use a skill, not an always-on root
+  file, unless the rule applies to every task.
 - State the rule in one sentence. Add one short example of the failure.

@@ -1,7 +1,6 @@
 ---
 name: principle-redesign-for-new-requirements
 description: Use when you add a new requirement to an existing design, or when a change needs a workaround or is the Nth patch of one kind. Do not add the requirement as a special case. Redesign as if the requirement had been there from the start, then deliver the redesign in steps.
-user-invocable: false
 ---
 
 # Redesign for new requirements
