@@ -5,7 +5,7 @@
 // Each rule is checked once. Where an ast-grep rule in ../ast-grep states the
 // writing-typescript rule more exactly, the oxlint rule is off.
 {
-  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "vitest"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
   "categories": {
     "correctness": "warn",
     "suspicious": "warn",
@@ -14,6 +14,17 @@
     "style": "warn"
   },
   "options": { "typeAware": true },
+  // Generated code, as the ast-grep rules skip it. tau-rules turns every rule
+  // off for these files, because oxlint resolves ignorePatterns only in this
+  // file's directory.
+  "ignorePatterns": [
+    "**/*.d.ts",
+    "**/generated/**",
+    "**/__generated__/**",
+    "**/generated.{ts,tsx}",
+    "**/*.generated.{ts,tsx}",
+    "**/*.gen.{ts,tsx}"
+  ],
   "rules": {
     // The writing-typescript skill names these.
     "typescript/no-explicit-any": "warn",
@@ -23,7 +34,10 @@
     "eslint/no-empty": ["warn", { "allowEmptyCatch": true }], // typescript-no-swallowed-errors checks catch
     "typescript/prefer-readonly-parameter-types": [
       "warn",
-      { "allow": [{ "from": "lib", "name": ["ReadonlyMap", "ReadonlySet"] }] } // their methods make them look mutable
+      {
+        "allow": [{ "from": "lib", "name": ["ReadonlyMap", "ReadonlySet"] }], // their methods make them look mutable
+        "ignoreInferredTypes": true // a callback parameter whose type the caller decides
+      }
     ],
 
     // An ast-grep rule checks this as writing-typescript states it.
@@ -55,8 +69,6 @@
     "eslint/sort-imports": "off",
     "eslint/sort-keys": "off",
     "eslint/capitalized-comments": "off",
-    "vitest/padding-around-all": "off",
-    "vitest/padding-around-test-blocks": "off",
 
     // Another rule reports the same thing better.
     "eslint/require-await": "off", // typescript/require-await uses types
@@ -77,14 +89,36 @@
         "**/*.config.{ts,mts,cts}",
         "**/pages/**",
         "**/app/**/{page,layout,loading,error,global-error,not-found,template,default}.{ts,tsx}",
-        "**/*.stories.{ts,tsx}"
+        "**/*.stories.{ts,tsx}",
+        // pi extensions, global and project-local
+        "**/agent/extensions/*.ts",
+        "**/agent/extensions/*/index.ts",
+        "**/.pi/extensions/*.ts",
+        "**/.pi/extensions/*/index.ts"
       ],
       "rules": { "import/no-default-export": "off" }
     },
     {
-      // A test's functions are not a module's API.
-      "files": ["**/*.{test,spec}.{ts,tsx,mts,cts}"],
-      "rules": { "typescript/explicit-module-boundary-types": "off" }
+      // Test files, as the typescript-tests-* ast-grep rules find them. vitest's
+      // rules apply only here, and a test's functions are not a module's API.
+      "files": ["**/*.{test,spec}.{ts,tsx,mts,cts}", "**/__tests__/**"],
+      "plugins": ["vitest"],
+      "rules": {
+        "typescript/explicit-module-boundary-types": "off",
+        "node/no-sync": "off", // a test may run a child process and wait for it
+        "vitest/no-importing-vitest-globals": "off", // vitest defines no globals unless configured to
+        "vitest/prefer-expect-assertions": "off", // flags every test, not only those with async callbacks
+        "vitest/prefer-describe-function-title": "off", // a describe title names the behavior
+        // The formatter owns layout.
+        "vitest/padding-around-all": "off",
+        "vitest/padding-around-after-all-blocks": "off",
+        "vitest/padding-around-after-each-blocks": "off",
+        "vitest/padding-around-before-all-blocks": "off",
+        "vitest/padding-around-before-each-blocks": "off",
+        "vitest/padding-around-describe-blocks": "off",
+        "vitest/padding-around-expect-groups": "off",
+        "vitest/padding-around-test-blocks": "off"
+      }
     }
   ]
 }

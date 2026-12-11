@@ -40,8 +40,9 @@ reason.
 - **oxlint.** Edit `oxlint/oxlintrc.json`. Give each rule you turn off a reason. Turn on
   a rule from the `restriction` category by name, not the whole category: its rules ban
   language features and contradict each other. For an exception by path, add an
-  `overrides` entry, and start each glob with `**/`. oxlint cannot ignore files from
-  this config, so it also checks generated code.
+  `overrides` entry. To skip files, such as generated code, add them to
+  `ignorePatterns`. oxlint reads those only next to this file, so `tau-rules` turns
+  every rule off for them. Start each glob with `**/`.
 
 Test a rule against code that breaks it and against code that does not:
 
