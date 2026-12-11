@@ -5,7 +5,7 @@ description: Python best practices. Use when you read, write or review a .py fil
 
 # Writing Python
 
-Apply `principle-keep-io-and-config-at-the-edges` and `principle-make-code-easy-to-follow` first. Where
+Apply `principle-boundary-discipline` and `principle-minimize-reader-load` first. Where
 a rule names a check, the personal rules report it while you edit and when you commit. A
 rule with no check depends on you.
 
