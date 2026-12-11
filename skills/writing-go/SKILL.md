@@ -5,10 +5,11 @@ description: Go best practices. Use when you read, write or review a .go file.
 
 # Writing Go
 
-Apply `principle-boundary-discipline` and `principle-minimize-reader-load` first. The
-personal `go-*` ast-grep rules enforce the rest of the house style, and each finding
-says how to fix it. This skill holds what those rules cannot check. Where a row names a
-linter, the repo's `golangci-lint` can check it.
+Apply `principle-boundary-discipline`, `principle-minimize-reader-load`,
+`principle-model-the-domain` and `principle-twelve-factor` first. The personal `go-*`
+ast-grep rules enforce the rest of the house style, and each finding says how to fix it.
+This skill holds what those rules cannot check. Where a row names a linter, the repo's
+`golangci-lint` can check it.
 
 ## Always
 

@@ -22,13 +22,10 @@ Two tests:
 
 ## Config is a boundary
 
-When a value must differ between deploys, make it config, not code: URLs, credentials,
-timeouts, limits, feature flags and resource names.
+For what counts as config, see `principle-twelve-factor`.
 
 - **Read config once, at startup,** into one typed object. Pass that object, or the part
   that a unit needs, down as an argument.
 - **Fail fast on missing or invalid config,** with a message that names the value. Do
   not fall back to a guess.
 - **Keep defaults in one place,** next to the parsing.
-- **Do not branch on the environment name,** and keep secrets and per-environment files
-  out of the repo.

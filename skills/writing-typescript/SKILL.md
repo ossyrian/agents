@@ -5,9 +5,9 @@ description: TypeScript best practices. Use when you read, write or review a .ts
 
 # Writing TypeScript
 
-Apply `principle-boundary-discipline` and `principle-minimize-reader-load` first. Where
-a rule names a lint rule, turn it on in the repo's config. Check that the repo has the
-plugin first.
+Apply `principle-boundary-discipline`, `principle-minimize-reader-load`,
+`principle-model-the-domain` and `principle-twelve-factor` first. Where a rule names a
+lint rule, turn it on in the repo's config. Check that the repo has the plugin first.
 
 ## Always
 
