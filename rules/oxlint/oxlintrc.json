@@ -1,0 +1,57 @@
+// The base of the personal oxlint config. tau-rules extends it with the
+// project's own settings, so a rule that the project turns off stays off.
+// The restriction category is left out: it bans language features one rule at
+// a time, so its rules are turned on by name below.
+{
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "vitest"],
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "pedantic": "warn",
+    "perf": "warn",
+    "style": "warn"
+  },
+  "options": { "typeAware": true },
+  "rules": {
+    // The writing-typescript skill names these.
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/explicit-module-boundary-types": "warn",
+    "typescript/consistent-type-definitions": ["warn", "type"],
+    "eslint/func-style": ["warn", "declaration"],
+    "eslint/no-param-reassign": "warn",
+    "eslint/no-empty": "warn",
+    "node/no-process-env": "warn",
+    "import/no-default-export": "warn",
+    "oxc/no-barrel-file": "warn",
+
+    // They ban a core feature, or contradict a rule above.
+    "eslint/no-ternary": "off",
+    "eslint/one-var": "off",
+    "eslint/no-continue": "off",
+    "eslint/init-declarations": "off",
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
+    "import/no-namespace": "off",
+    "import/no-nodejs-modules": "off",
+    "import/group-exports": "off",
+    "import/exports-last": "off",
+    "unicorn/no-null": "off", // null marks an absent value
+
+    // The formatter owns layout, and the repo owns import order.
+    "eslint/sort-imports": "off",
+    "eslint/sort-keys": "off",
+    "eslint/capitalized-comments": "off",
+    "vitest/padding-around-all": "off",
+    "vitest/padding-around-test-blocks": "off",
+
+    // Another rule reports the same thing better.
+    "eslint/require-await": "off", // typescript/require-await uses types
+    "unicorn/no-nested-ternary": "off", // eslint/no-nested-ternary allows no nesting at all
+    "unicorn/no-negated-condition": "off", // eslint/no-negated-condition
+
+    // No signal at this volume.
+    "eslint/id-length": "off", // flags i, x and other conventional short names
+    "eslint/no-magic-numbers": "off" // flags every literal, including 0, 1 and HTTP codes
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Symlink each tool directory in this repo's rules/ (ast-grep/, ruff/, ty/)
+# Symlink each tool directory in this repo's rules/ (ast-grep/, ruff/, ty/, oxlint/)
 # into a target directory, one link per tool.
 #
 # Usage: sync-rules [--dry-run] [TARGET_DIR]

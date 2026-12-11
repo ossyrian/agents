@@ -1,8 +1,8 @@
 # Rules
 
 How I write code, as checks. They apply in every repo as suggestions, beside the repo's
-own checks, and never block. Where a repo configures Ruff or ty, the repo's settings
-win.
+own checks, and never block. Where a repo configures Ruff, ty or oxlint, the repo's
+settings win.
 
 Tau mounts this directory at `/opt/tau/rules`. Elsewhere, `../sync-rules` links it into
 `~/.pi/agent/rules`. `tau-rules` runs the rules in the editor and on commit.
@@ -12,6 +12,7 @@ Tau mounts this directory at `/opt/tau/rules`. Elsewhere, `../sync-rules` links 
 | ast-grep | `ast-grep/<language>-<id>.yml` |
 | Ruff     | `ruff/ruff.toml`               |
 | ty       | `ty/ty.toml`                   |
+| oxlint   | `oxlint/oxlintrc.json`         |
 
 ## Add a rule
 
@@ -26,6 +27,9 @@ repo's own config.
 - **Ruff.** Give each ignore a reason. Start each glob with `/**/`, because Ruff
   resolves a relative glob against this directory, not against the repo.
 - **ty.** Edit `ty/ty.toml`.
+- **oxlint.** Edit `oxlint/oxlintrc.json`. Give each rule you turn off a reason. Turn on
+  a rule from the `restriction` category by name, not the whole category: its rules ban
+  language features and contradict each other.
 
 Test a rule against code that breaks it and against code that does not:
 
@@ -33,6 +37,7 @@ Test a rule against code that breaks it and against code that does not:
 ast-grep scan --inline-rules "$(cat ast-grep/<file>.yml)" <path>
 ruff check --no-cache --config ruff/ruff.toml <path>
 ty check --config-file ty/ty.toml <path>
+oxlint -c oxlint/oxlintrc.json --disable-nested-config <path>
 ```
 
 A change applies to the next commit at once, and to the editor in a new Pi session or
