@@ -90,7 +90,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the
+- Apply the rules in `../unslop/SKILL.md` to every doc this skill touches. They own the
   slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis
   applies to them. A PR body is a briefing that a reviewer can read in under a minute.

@@ -13,15 +13,15 @@ redirect you.
 
 ## 1. Explain
 
-Call `subagent_create` with `label: how-<topic>`, and send it the user's question and
-this brief with `subagent_send`:
+Call `agent_spawn` with `label: how-<topic>`, and give it as its task the user's
+question and this brief:
 
 > Write an architectural explanation for a senior engineer. Explore the codebase. A
 > senior engineer who does not know this area must be able to read your explanation and
 > get a solid mental model, good enough to start work in the area with confidence. Do
 > not change any file.
 
-Wait with `subagent_wait`. Then call `subagent_destroy`.
+End your turn. Its report wakes you, and the subagent stops after its task.
 
 ## 2. Present
 

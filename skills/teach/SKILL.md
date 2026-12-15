@@ -53,8 +53,8 @@ exception: keep the confidence language of `why`. Its hedges are findings, not s
 
 ## Style
 
-Write every response through the `unslop` skill, in plain spoken English, as you would
-explain it to a colleague.
+Write every response by the rules in `../unslop/SKILL.md`, in plain spoken English, as
+you would explain it to a colleague.
 
 - Be tight, not terse. Cut filler and hedging. Keep the part that makes it clear.
 - State the concrete mechanism, not a metaphor, a framing, or a preview of what comes

@@ -40,21 +40,19 @@ for usage. Open a `write_todos` plan with one entry per step before you start.
 
 ## 2. Build in parallel
 
-For each builder n from 1 to 3, call `subagent_create` with `label: arena-<task>-<n>`,
-`cwd` set to `.arena/<task>/build-<n>`, and its model. If a model is rejected, take one
-from the list the error gives and record the swap. Send each builder the output of
-`scripts/arena message` with `subagent_send` and `wait: false`. Add a
-`subagent_alert_add` rule that fires when a builder reads `.arena/<task>/` outside its
-own worktree. A builder that saw the criteria or another version is contaminated.
-Record the contamination and show it to the user at the pick.
+For each builder n from 1 to 3, call `agent_spawn` with `label: arena-<task>-<n>`,
+`cwd` set to `.arena/<task>/build-<n>`, `persistent: true`, its model, and the output of
+`scripts/arena message` as its task. If a model is rejected, take one from the list the
+error gives and record the swap. End your turn: each builder's report wakes you.
 
-Wait for each builder with `subagent_wait` and `timeoutMs: 1800000`. After each wait,
-check each builder's commits, uncommitted files and pane. When a builder is stuck, find
-the cause before you restart it. The usual causes are a hung test process and a dead
-session. Kill a hung process and tell the builder. Restart a dead session with the same
-model, and continue from its commits and uncommitted work. If a builder fails, carry on with the rest, provided at least
-two remain, and record the dropout. Call `subagent_destroy` on each builder when it is
-done.
+When a report arrives, read the builder's whole run with `agent_read`. A builder that
+read `.arena/<task>/` outside its own worktree saw the criteria or another version, and
+is contaminated. Record the contamination and show it to the user at the pick. Then
+check the builder's commits and uncommitted files. The footer shows what each builder
+is doing. When one is stuck, find the cause: usually a hung test process. Kill it, and
+tell the builder with `agent_send` and its task id. The bus restarts a builder that
+dies; one that keeps dying comes back as failed. If a builder fails, carry on with the
+rest, provided at least two remain, and record the dropout. Call `agent_stop` on each builder when it is done.
 
 ## 3. Collect the evidence
 
